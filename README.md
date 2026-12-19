@@ -101,6 +101,50 @@ The React Email UI includes these right in the browser:
 
 ---
 
+## Send a newsletter test
+
+Start the local Next server (`npm run dev`), then use the package command:
+
+```bash
+npm run newsletter:test -- --dry-run
+npm run newsletter:test -- --to ricardo@yonkolevel.com
+npm run newsletter:test -- --theme dark --to ricardo@yonkolevel.com
+npm run newsletter:test -- --status EMAIL_ID
+```
+
+This calls the existing authenticated `/api/newsletter/send-test` endpoint. It renders the **current issue** from `src/lib/newsletter/render.ts`, not the generic React Email demo variants. It embeds newsletter images as CID attachments (including a PNG logo fallback), adds a plain-text version, prefixes the subject with `[TEST]`, and accepts exactly one recipient. No asset deployment or subscriber broadcast is involved.
+
+- `--dry-run` validates the complete message without calling Resend.
+- Default recipient: `ricardo@yonkolevel.com`. Default theme: light, with automatic inbox dark-mode support.
+- Requires `INTERNAL_SECRET`; sending and status checks also require `RESEND_API_KEY`.
+- Set `NEWSLETTER_FROM_EMAIL` for a verified sender. Otherwise Resend's sandbox sender is used and can only deliver to the Resend account email.
+- Every intentional CLI send gets one request key, printed before sending. If a timeout leaves the outcome uncertain, retry the **same draft and options** with `--idempotency-key THE_PRINTED_KEY`; do not invoke a new send blindly. The endpoint also generates a content-aware fallback key for direct callers.
+- The CLI only forwards the internal secret to a local server; use `--origin http://127.0.0.1:PORT` if needed.
+- Use `npm run newsletter:check` for non-sending regression checks. Set `PLAYWRIGHT_MODULE` and optionally `CHROME_PATH` to include browser theme-switching checks.
+
+Use this command for routine tests rather than constructing one-off Resend requests. A fresh test still requires explicit approval; existing inbox messages do not update when the draft changes.
+
+---
+
+## Prepare and send the current subscriber broadcast
+
+```bash
+npm run newsletter:broadcast -- --render
+npm run newsletter:broadcast:check
+npm run newsletter:broadcast -- --dry-run --name ISSUE_NAME --subject 'ISSUE SUBJECT'
+npm run newsletter:broadcast -- --prepare --name ISSUE_NAME --subject 'ISSUE SUBJECT'
+npm run newsletter:broadcast -- --send BROADCAST_ID --expect-subscribers COUNT --name ISSUE_NAME --subject 'ISSUE SUBJECT'
+npm run newsletter:broadcast -- --status BROADCAST_ID
+```
+
+This wraps the **official Resend CLI**, using `emails/NewsletterBroadcast.tsx` and the canonical current issue. `--render` exports HTML and plain text without provider API calls. The broadcast uses a hosted PNG logo, Resend's per-recipient unsubscribe token, and no broken preferences link. Exports and receipts go to `.email-output/broadcast/`; `email:build` clears that directory, so preserve receipts elsewhere when needed.
+
+Before creating or sending, the command verifies the sender domain, reads the configured segment with pagination, rejects unknown subscription states, and checks that public image bytes match the local approved files. `--prepare` creates a draft only and reuses the existing issue name instead of blindly creating another. `--send` requires the expected subscriber count, verifies that the existing draft matches the current content/from/segment/subject, and refuses to resend a queued or sent broadcast. Sending still requires explicit approval. After an uncertain provider result, inspect the existing broadcast before retrying; never change its issue name just to retry.
+
+For each new issue, update the canonical content and supply an explicit stable `--name` and `--subject` consistently for preflight, preparation and sending. Credentials come from `.env.local`; no local Next server is needed. The wrapper uses pinned `resend-cli@2.26.2` via npm exec without changing dependency lockfiles.
+
+---
+
 ## Project Structure (where to find things)
 
 ```
@@ -140,7 +184,7 @@ Copy `.env.example` (if it exists) or create a `.env.local` file in the project 
 # Newsletter sending
 RESEND_API_KEY=re_xxxx
 RESEND_AUDIENCE_ID=aud_xxxx
-NEWSLETTER_FROM_EMAIL="Yonko Level <newsletter@yonkolevel.com>"
+NEWSLETTER_FROM_EMAIL="Yonko Level <team@yonkolevel.com>"
 INTERNAL_SECRET=generate_with_openssl_rand_hex_32
 
 # Analytics
@@ -152,6 +196,8 @@ STRIPE_PUBLISHABLE_KEY=pk_xxxx
 ```
 
 > **Never commit `.env.local`** — it's already in `.gitignore`. If you add a new variable, document it here.
+
+`RESEND_AUDIENCE_ID` is the newsletter's Resend segment UUID (the environment variable retains its legacy name). Review the audience and exclusions before preparing a future issue; historical campaign segments are not the default mailing list. Keep recipient records and delivery receipts private.
 
 ---
 

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { sampleNewsletterData as newsletterSampleData } from '@/lib/newsletter/render';
 import { BODY, BODY_SM, HEADING, LABEL, LEAD, SUBHEAD, TITLE } from '@/lib/typography';
 
@@ -71,27 +72,35 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-type S1Feature   = { variant: 'feature';   appTag: string; headline: string; imageUrl?: string; imageAlt?: string; copy: string; ctaText: string; ctaUrl: string };
+type S1Feature   = { variant: 'feature';   appTag: string; headline: string; imageUrl?: string; imageAlt?: string; supportingImage?: { url: string; alt: string; caption: string }; copy: string; ctaText: string; ctaUrl: string };
 type S1Changelog = { variant: 'changelog'; versionTag: string; headline: string; items: string[]; ctaText: string; ctaUrl: string };
 type S1MultiApp  = { variant: 'multi-app'; primary: { appTag: string; headline: string; copy: string; ctaText: string; ctaUrl: string }; secondary: { appTag: string; headline: string; copy: string; ctaText: string; ctaUrl: string } };
 
-function S1Feature({ data }: { data: S1Feature }) {
+function S1Feature({ data, isLead = true }: { data: S1Feature; isLead?: boolean }) {
+  const Heading = isLead ? 'h1' : 'h2';
   return (
     <>
       <Sec bg={tk.surface}>
         <AppTag>{data.appTag}</AppTag>
-        <h1 className={TITLE} style={{ color: tk.tp, marginTop: '16px', marginBottom: 0 }}>{data.headline}</h1>
+        <Heading className={`${isLead ? TITLE : HEADING} max-[360px]:text-2xl`} style={{ color: tk.tp, marginTop: '16px', marginBottom: 0 }}>{data.headline}</Heading>
       </Sec>
       {data.imageUrl && (
         <div style={{ background: tk.surface }}>
           <div className={COL} style={{ maxWidth: '1200px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={data.imageUrl} alt={data.imageAlt ?? data.headline} style={{ display: 'block', width: '100%', maxHeight: '480px', objectFit: 'cover', objectPosition: 'top' }} />
+            <img src={data.imageUrl} alt={data.imageAlt ?? data.headline} style={{ display: 'block', width: '100%', height: 'auto' }} />
           </div>
         </div>
       )}
       <Sec bg={tk.surface} border={`1px solid ${tk.border}`}>
         <p className={BODY} style={{ color: tk.ts, marginTop: 0, marginBottom: 0 }}>{data.copy}</p>
+        {data.supportingImage && (
+          <figure style={{ margin: '24px 0' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={data.supportingImage.url} alt={data.supportingImage.alt} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '6px' }} />
+            <figcaption className={BODY} style={{ color: tk.ts, fontSize: '14px', marginTop: '8px' }}>{data.supportingImage.caption}</figcaption>
+          </figure>
+        )}
         <div style={{ marginTop: '24px' }}>
           <CtaOrange href={data.ctaUrl}>{data.ctaText}</CtaOrange>
         </div>
@@ -167,7 +176,14 @@ export default function NewsletterPreviewPage() {
           </div>
           {d.editorialNote && (
             <div style={{ borderTop: `1px solid ${tk.border}`, marginTop: '16px', paddingTop: '12px' }}>
-              <p className={BODY} style={{ fontStyle: 'italic', color: tk.ts, margin: 0 }}>{d.editorialNote}</p>
+              {d.editorialAuthor && (
+                <p className={BODY} style={{ fontStyle: 'italic', color: tk.ts, margin: '0 0 16px' }}>
+                  Hey, <a href={d.editorialAuthor.url} style={{ color: tk.orange, textDecoration: 'underline' }}>{d.editorialAuthor.name}</a> here.
+                </p>
+              )}
+              {d.editorialNote.split('\n\n').map((paragraph, index) => (
+                <p key={index} className={BODY} style={{ fontStyle: 'italic', color: tk.ts, margin: index === 0 ? 0 : '16px 0 0' }}>{paragraph}</p>
+              ))}
             </div>
           )}
         </div>
@@ -177,6 +193,15 @@ export default function NewsletterPreviewPage() {
       {d.biggestNews.variant === 'feature'   && <S1Feature   data={d.biggestNews as S1Feature} />}
       {d.biggestNews.variant === 'changelog' && <S1Changelog data={d.biggestNews as S1Changelog} />}
       {d.biggestNews.variant === 'multi-app' && <S1MultiApp  data={d.biggestNews as S1MultiApp} />}
+
+      {d.appUpdates && d.appUpdates.length > 0 && (
+        <>
+          <SectionLabel>App updates</SectionLabel>
+          {d.appUpdates.map((update) => (
+            <S1Feature key={update.appTag} data={update} isLead={false} />
+          ))}
+        </>
+      )}
 
       {/* Blog / Vlog */}
       {d.posts && d.posts.length > 0 && (
@@ -188,7 +213,7 @@ export default function NewsletterPreviewPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:gap-10">
                   <div className="sm:flex-[0_0_60%] min-w-0">
                     <NeutralTag>{post.type}</NeutralTag>
-                    <h3 className={SUBHEAD} style={{ color: tk.tp, marginTop: '16px', marginBottom: '8px' }}>{post.headline}</h3>
+                    <h2 className={SUBHEAD} style={{ color: tk.tp, marginTop: '16px', marginBottom: '8px' }}>{post.headline}</h2>
                     <p className={BODY} style={{ color: tk.ts, marginTop: 0, marginBottom: 0 }}>{post.excerpt}</p>
                     {(post.author || post.date) && <p className={BODY_SM} style={{ color: tk.tt, marginTop: '6px', marginBottom: 0 }}>{[post.author, post.date].filter(Boolean).join(' · ')}</p>}
                     <div style={{ marginTop: '24px' }}>
@@ -234,33 +259,39 @@ export default function NewsletterPreviewPage() {
         </>
       )}
 
-      {/* Cultural Picks */}
-      {d.culturalPicks.length > 0 && (
-        <>
-          <SectionLabel>What We&apos;re Into</SectionLabel>
+      {[
+        { label: 'From the shop', picks: d.shopPicks ?? [], thumbnailSize: 38 },
+        { label: "What We're Into", picks: d.culturalPicks, thumbnailSize: 96 },
+      ].map(({ label, picks, thumbnailSize }) => picks.length > 0 && (
+        <Fragment key={label}>
+          <SectionLabel>{label}</SectionLabel>
           <Sec bg={tk.surface} border={`1px solid ${tk.border}`}>
             <div className="lg:max-w-xl">
-              {d.culturalPicks.slice(0, 3).map((pick, i) => (
+              {picks.slice(0, 3).map((pick, i) => (
                 <div key={i}>
                   {i > 0 && <hr style={{ borderColor: tk.border, margin: 0 }} />}
                   <div style={{ paddingTop: '16px', paddingBottom: '16px' }}>
                     <div style={{ display: 'flex', gap: '12px', alignItems: 'stretch' }}>
                       {pick.thumbnailUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={pick.thumbnailUrl} alt={pick.title} style={{ width: '38px', height: '38px', borderRadius: '6px', objectFit: 'cover', border: `1px solid ${tk.border}`, flexShrink: 0 }} />
+                        <img src={pick.thumbnailUrl} alt={pick.title} width={thumbnailSize} height={thumbnailSize} style={{ width: thumbnailSize, height: thumbnailSize, borderRadius: '6px', objectFit: 'cover', border: `1px solid ${tk.border}`, flexShrink: 0 }} />
                       )}
                       <div>
                         <a href={pick.url} className={`${LEAD} normal-case`} style={{ color: tk.tp, textDecoration: 'none', display: 'block', marginBottom: '6px' }}>{pick.title}</a>
                         <p className={BODY} style={{ color: tk.tt, margin: 0 }}>{pick.note}</p>
                       </div>
                     </div>
+                    {pick.imageUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={pick.imageUrl} alt={pick.imageAlt ?? pick.title} style={{ display: 'block', width: '100%', height: 'auto', marginTop: '16px', borderRadius: '6px' }} />
+                    )}
                   </div>
                 </div>
               ))}
             </div>
           </Sec>
-        </>
-      )}
+        </Fragment>
+      ))}
 
       {/* Footer */}
       <div style={{ background: tk.surface2 }}>
@@ -282,6 +313,7 @@ export default function NewsletterPreviewPage() {
             {d.preferencesUrl && <><a href={d.preferencesUrl} style={{ color: tk.tt, textDecoration: 'none' }}>Manage preferences</a>{' · '}</>}
             <a href={d.unsubscribeUrl} style={{ color: tk.tt, textDecoration: 'none' }}>Unsubscribe</a>
           </p>
+          {d.mailingAddress && <p className={BODY_SM} style={{ color: tk.ts, margin: '0 0 8px' }}>{d.mailingAddress}</p>}
           <p className={LABEL} style={{ color: tk.tt, margin: 0 }}>&copy; {new Date().getFullYear()} Yonko Level Ltd.</p>
         </div>
       </div>

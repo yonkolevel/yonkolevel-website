@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit",
     "email:dev": "email dev --dir emails --port 3100",
     "email:build": "email export --dir emails --outDir .email-output",
-    "email:export": "email export --dir emails --outDir .email-output --pretty"
+    "email:export": "email export --dir emails --outDir .email-output --pretty",
+    "newsletter:test": "node scripts/send-newsletter-test.mjs",
+    "newsletter:check": "node scripts/check-newsletter-images.mjs && node scripts/check-newsletter.mjs",
+    "newsletter:broadcast": "node scripts/newsletter-broadcast.mjs",
+    "newsletter:broadcast:check": "node scripts/check-newsletter-broadcast.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",

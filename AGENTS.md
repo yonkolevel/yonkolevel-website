@@ -32,14 +32,20 @@ Use Node `22.x`, as declared in `package.json`.
 - `npm run email:dev` starts the React Email hot-reload preview server at `http://localhost:3100`. Sidebar shows all newsletter variants; edits to `src/emails/NewsletterEmail.tsx` appear instantly.
 - `npm run email:build` exports minified HTML for all email templates to `.email-output/`.
 - `npm run email:export` exports pretty-printed HTML for all email templates to `.email-output/`.
+- `npm run newsletter:test -- --dry-run` validates the current issue with embedded images, without sending.
+- `npm run newsletter:test -- --to ricardo@yonkolevel.com` sends one explicitly authorised test through the existing `/api/newsletter/send-test` endpoint. Use this command instead of ad hoc Resend scripts. It embeds local newsletter images, supplies a PNG logo fallback and plain text, and prints a retry-safe request key. Check delivery with `npm run newsletter:test -- --status EMAIL_ID`.
+- `npm run newsletter:check` runs non-sending newsletter/API checks against the local Next server. Set `PLAYWRIGHT_MODULE` and optionally `CHROME_PATH` for browser dark-mode checks.
+- `npm run newsletter:broadcast -- --render` exports the exact broadcast using the official Resend CLI; `--dry-run` also checks sender, audience and public assets. Preflight, `--prepare` and `--send BROADCAST_ID --expect-subscribers N` require explicit `--name` and `--subject`. Send only with explicit authorisation and use `--status BROADCAST_ID` afterwards. Never change the issue name or create a replacement after an uncertain provider response.
+- `npm run newsletter:broadcast:check` checks broadcast rendering and action guards without creating drafts or sending emails.
 
 Both `package-lock.json` and `yarn.lock` exist. Avoid churn.
 
 ## Email Preview Architecture
 
+- **Current issue**: `src/lib/newsletter/render.ts` supplies the actual draft shown at `/newsletter/preview` and sent by `newsletter:test`. The sent November issue is archived in `src/lib/newsletter/issues/001.ts` and remains the current preview until a new issue is drafted. Do not substitute generic CLI preview data when sending an issue test.
 - **Template**: `src/emails/NewsletterEmail.tsx` — the main `NewsletterEmail` component with typed props supporting three S1 variants (feature, changelog, multi-app), optional adjacent news, blog/vlog, education, cultural picks, and light/dark themes.
 - **Preview data**: `src/emails/NewsletterEmail.preview.tsx` — named exports (`lightFeatureProps`, `darkFeatureProps`, `lightChangelogProps`, `darkChangelogProps`, `lightMultiAppProps`, `darkMultiAppProps`, `minimalProps`) with fully populated sample props. Edit these to change what the preview server renders.
-- **CLI entry points**: `emails/*.tsx` — one file per preview variant. Each imports `NewsletterEmail` from `@/emails/NewsletterEmail` and spreads the corresponding preview props from `@/emails/NewsletterEmail.preview`. The `react-email` CLI auto-discovers these files.
+- **CLI entry points**: `emails/*.tsx` — one file per preview variant. Generic variants spread props from `@/emails/NewsletterEmail.preview`. `NewsletterBroadcast.tsx` instead uses the canonical current issue, a hosted PNG logo and Resend's unsubscribe token, omitting the unavailable preferences link. The `react-email` CLI auto-discovers these files.
 - **Dev server**: `yarn email:dev` → React Email 6.x UI at `localhost:3100` with hot reload, dark mode toggle, viewport switcher, source view, and send-test functionality.
 
 When adding a new email template, create it in `src/emails/`, add sample props to its `.preview.tsx` companion, then add a thin wrapper in `emails/` for the CLI to discover.

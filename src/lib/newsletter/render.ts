@@ -1,78 +1,9 @@
 import { type NewsletterEmailProps, type Theme } from '@/emails/NewsletterEmail';
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://yonkolevel.com');
+import { issue001 } from './issues/001';
 
-export const sampleNewsletterData: NewsletterEmailProps = {
-  issueNumber: '#001',
-  issueDate: 'May 2026',
-  editorialNote: "Big month. Android beta is finally happening, we shipped Music as Markdown, and I've been deep in drum samples all week for reasons that will make sense soon.",
-
-  biggestNews: {
-    variant: 'feature' as const,
-    appTag: 'Midicircuit',
-    headline: 'Android Beta is Here: Be Among the First',
-    imageUrl: `${BASE}/products/midicircuit/press/screenshot-ios-1.jpg`,
-    imageAlt: 'Midicircuit running on iOS',
-    copy: "Three years in the making. Midicircuit is coming to Android and we're opening beta access now. If you've been waiting to bring your MIDI workflow off iOS, this is your moment. Spots are limited.",
-    ctaText: 'Join the Android Beta →',
-    ctaUrl: 'https://yonkolevel.com/products/midicircuit',
-  },
-
-  posts: [
-    {
-      type: 'Blog' as const,
-      headline: 'Music as Markdown',
-      excerpt: "What if fenced code blocks could play music? We built an open-source toolkit that turns markdown into interactive instruments: drum pads, keyboards and sequencers, all running in the browser.",
-      author: 'Ricardo',
-      date: 'Mar 19 2026',
-      thumbnailUrl: `${BASE}/images/blog/obsidian-elementary-audio/og-cover.png`,
-      ctaUrl: 'https://yonkolevel.com/blog/obsidian-elementary-audio',
-    },
-    {
-      type: 'Vlog' as const,
-      headline: 'Making Music with Midicircuit: Watch the Session',
-      excerpt: 'A live session showing what Midicircuit can do in practice: Playgrounds, Circuits and the whole workflow from scratch.',
-      thumbnailUrl: 'https://img.youtube.com/vi/sFPUNKcgCl4/hqdefault.jpg',
-      ctaUrl: 'https://www.youtube.com/watch?v=sFPUNKcgCl4',
-    },
-  ],
-
-  education: {
-    label: 'The Session',
-    headline: 'What Makes a Great Sample Pack',
-    body: 'Not all samples are created equal. The ones people actually come back to have six things in common: punch (crisp transients), body (no thin or hollow sounds), character (a distinctive identity), consistency (everything belongs together), dynamics (responds well to velocity), and a clean tail. No clicks, pops, or abrupt cuts.',
-    exampleContent: "Quick test: load each sample, play it at velocity 30 and then 127. If there's no personality difference, your dynamics need work. The best packs feel alive at every velocity.",
-    ctaText: 'Try it in Midicircuit →',
-    ctaUrl: 'https://yonkolevel.com/products/midicircuit',
-  },
-
-  // the sound pack guide led this list until its post took `hidden: true`,
-  // which delists it and leaves it unrouted, so the link answered 404
-  culturalPicks: [
-    {
-      thumbnailUrl: `${BASE}/products/invisible-camera/app-icon.png`,
-      title: 'Invisible Camera',
-      url: 'https://yonkolevel.com/products/invisible-camera',
-      note: "Our other app. If you don't know it yet, it's been quietly doing its thing. Worth a look.",
-    },
-    {
-      thumbnailUrl: `${BASE}/images/blog/midicircuit-v2-launch/midicircuit-pins.jpg`,
-      title: 'Limited Edition Midicircuit Pins',
-      url: 'https://yonkolevel.com/shop',
-      note: 'Still a few left in the shop. Délcio designed them, we hand-assembled the packaging in Tilburg. Real ones only.',
-    },
-  ],
-
-  socialLinks: {
-    twitter: 'https://x.com/yonkolevel',
-    instagram: 'https://instagram.com/yonkolevel',
-    youtube: 'https://youtube.com/@yonkolevel',
-  },
-
-  unsubscribeUrl: 'https://yonkolevel.com/unsubscribe',
-  preferencesUrl: 'https://yonkolevel.com/preferences',
-};
+// Keep the last sent issue as the preview until a new issue is drafted.
+export const sampleNewsletterData = issue001;
 
 export interface NewsletterRenderInput {
   props: NewsletterEmailProps;
@@ -81,17 +12,39 @@ export interface NewsletterRenderInput {
   usedProvidedProps: boolean;
 }
 
+type RecordValue = Record<string, unknown>;
+const isRecord = (value: unknown): value is RecordValue => Boolean(value && typeof value === 'object' && !Array.isArray(value));
+const strings = (value: RecordValue, required: string[], optional: string[] = []) =>
+  required.every(key => typeof value[key] === 'string')
+  && optional.every(key => value[key] === undefined || typeof value[key] === 'string');
+const optionalObject = (value: unknown, validate: (value: unknown) => boolean) => value === undefined || validate(value);
+const list = (value: unknown, validate: (item: unknown) => boolean) => Array.isArray(value) && value.every(validate);
+const optionalList = (value: unknown, validate: (item: unknown) => boolean) => value === undefined || list(value, validate);
+const simple = (value: unknown, required: string[], optional: string[] = []) => isRecord(value) && strings(value, required, optional);
+const app = (value: unknown) => simple(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl']);
+const feature = (value: unknown) => isRecord(value) && value.variant === 'feature'
+  && strings(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl'], ['imageUrl', 'imageAlt'])
+  && optionalObject(value.supportingImage, image => simple(image, ['url', 'alt', 'caption']));
+const story = (value: unknown) => {
+  if (!isRecord(value)) return false;
+  if (value.variant === 'feature') return feature(value);
+  if (value.variant === 'changelog') return strings(value, ['versionTag', 'headline', 'ctaText', 'ctaUrl']) && list(value.items, item => typeof item === 'string');
+  return value.variant === 'multi-app' && app(value.primary) && app(value.secondary);
+};
+const pick = (value: unknown) => simple(value, ['title', 'url', 'note'], ['thumbnailUrl', 'imageUrl', 'imageAlt']);
+
 export function isNewsletterProps(value: unknown): value is NewsletterEmailProps {
-  if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<NewsletterEmailProps>;
-  return Boolean(
-    typeof candidate.issueNumber === 'string'
-      && typeof candidate.issueDate === 'string'
-      && candidate.biggestNews
-      && typeof candidate.biggestNews === 'object'
-      && Array.isArray(candidate.culturalPicks)
-      && typeof candidate.unsubscribeUrl === 'string',
-  );
+  if (!isRecord(value) || !strings(value, ['issueNumber', 'issueDate', 'unsubscribeUrl'], ['logoUrl', 'editorialNote', 'preferencesUrl', 'mailingAddress'])) return false;
+  return (value.theme === undefined || value.theme === 'light' || value.theme === 'dark')
+    && story(value.biggestNews)
+    && list(value.culturalPicks, pick)
+    && optionalList(value.appUpdates, feature)
+    && optionalList(value.shopPicks, pick)
+    && optionalList(value.posts, item => isRecord(item) && (item.type === 'Blog' || item.type === 'Vlog') && strings(item, ['headline', 'excerpt', 'ctaUrl'], ['author', 'date', 'thumbnailUrl']))
+    && optionalObject(value.editorialAuthor, item => simple(item, ['name', 'url']))
+    && optionalObject(value.adjacentNews, item => simple(item, ['label', 'headline', 'location', 'date', 'copy', 'ctaText', 'ctaUrl'], ['iconUrl']))
+    && optionalObject(value.education, item => simple(item, ['label', 'headline', 'body', 'ctaText', 'ctaUrl'], ['exampleContent']))
+    && optionalObject(value.socialLinks, item => simple(item, [], ['twitter', 'instagram', 'youtube']));
 }
 
 export function resolveNewsletterRenderInput(body: Record<string, unknown>): NewsletterRenderInput {
@@ -126,13 +79,14 @@ function collectUrl(value: unknown, urls: Set<string>): void {
   }
   if (value && typeof value === 'object') {
     for (const [key, nested] of Object.entries(value)) {
-      if (/url$/i.test(key) || key === 'href') collectUrl(nested, urls);
+      if ((/url$/i.test(key) || key === 'href') && typeof nested === 'string') collectUrl(nested, urls);
+      else if (nested && typeof nested === 'object') collectUrl(nested, urls);
     }
   }
 }
 
 export function collectNewsletterAssetWarnings(props: NewsletterEmailProps): string[] {
-  const urls = new Set<string>(['https://yonkolevel.com/images/logo.svg']);
+  const urls = new Set<string>([props.logoUrl ?? 'https://yonkolevel.com/images/logo.svg']);
   collectUrl(props, urls);
 
   const warnings: string[] = [];
