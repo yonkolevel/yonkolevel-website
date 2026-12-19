@@ -12,7 +12,7 @@
     "email:build": "email export --dir emails --outDir .email-output",
     "email:export": "email export --dir emails --outDir .email-output --pretty",
     "newsletter:test": "node scripts/send-newsletter-test.mjs",
-    "newsletter:check": "node scripts/check-newsletter.mjs",
+    "newsletter:check": "node --experimental-strip-types scripts/check-newsletter-images.mjs && node scripts/check-newsletter.mjs",
     "newsletter:broadcast": "node scripts/newsletter-broadcast.mjs",
     "newsletter:broadcast:check": "node scripts/check-newsletter-broadcast.mjs"
   },

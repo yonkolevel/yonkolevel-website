@@ -33,7 +33,7 @@ A successful send is never automatically repeated.`);
   process.exit(0);
 }
 
-nextEnv.loadEnvConfig(process.cwd());
+nextEnv.loadEnvConfig(process.cwd(), true);
 if (!process.env.INTERNAL_SECRET) throw new Error('INTERNAL_SECRET is required in .env.local');
 if (!['light', 'dark'].includes(values.theme)) throw new Error('--theme must be light or dark');
 const origin = new URL(values.origin);

@@ -12,17 +12,39 @@ export interface NewsletterRenderInput {
   usedProvidedProps: boolean;
 }
 
+type RecordValue = Record<string, unknown>;
+const isRecord = (value: unknown): value is RecordValue => Boolean(value && typeof value === 'object' && !Array.isArray(value));
+const strings = (value: RecordValue, required: string[], optional: string[] = []) =>
+  required.every(key => typeof value[key] === 'string')
+  && optional.every(key => value[key] === undefined || typeof value[key] === 'string');
+const optionalObject = (value: unknown, validate: (value: unknown) => boolean) => value === undefined || validate(value);
+const list = (value: unknown, validate: (item: unknown) => boolean) => Array.isArray(value) && value.every(validate);
+const optionalList = (value: unknown, validate: (item: unknown) => boolean) => value === undefined || list(value, validate);
+const simple = (value: unknown, required: string[], optional: string[] = []) => isRecord(value) && strings(value, required, optional);
+const app = (value: unknown) => simple(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl']);
+const feature = (value: unknown) => isRecord(value) && value.variant === 'feature'
+  && strings(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl'], ['imageUrl', 'imageAlt'])
+  && optionalObject(value.supportingImage, image => simple(image, ['url', 'alt', 'caption']));
+const story = (value: unknown) => {
+  if (!isRecord(value)) return false;
+  if (value.variant === 'feature') return feature(value);
+  if (value.variant === 'changelog') return strings(value, ['versionTag', 'headline', 'ctaText', 'ctaUrl']) && list(value.items, item => typeof item === 'string');
+  return value.variant === 'multi-app' && app(value.primary) && app(value.secondary);
+};
+const pick = (value: unknown) => simple(value, ['title', 'url', 'note'], ['thumbnailUrl', 'imageUrl', 'imageAlt']);
+
 export function isNewsletterProps(value: unknown): value is NewsletterEmailProps {
-  if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<NewsletterEmailProps>;
-  return Boolean(
-    typeof candidate.issueNumber === 'string'
-      && typeof candidate.issueDate === 'string'
-      && candidate.biggestNews
-      && typeof candidate.biggestNews === 'object'
-      && Array.isArray(candidate.culturalPicks)
-      && typeof candidate.unsubscribeUrl === 'string',
-  );
+  if (!isRecord(value) || !strings(value, ['issueNumber', 'issueDate', 'unsubscribeUrl'], ['logoUrl', 'editorialNote', 'preferencesUrl', 'mailingAddress'])) return false;
+  return (value.theme === undefined || value.theme === 'light' || value.theme === 'dark')
+    && story(value.biggestNews)
+    && list(value.culturalPicks, pick)
+    && optionalList(value.appUpdates, feature)
+    && optionalList(value.shopPicks, pick)
+    && optionalList(value.posts, item => isRecord(item) && (item.type === 'Blog' || item.type === 'Vlog') && strings(item, ['headline', 'excerpt', 'ctaUrl'], ['author', 'date', 'thumbnailUrl']))
+    && optionalObject(value.editorialAuthor, item => simple(item, ['name', 'url']))
+    && optionalObject(value.adjacentNews, item => simple(item, ['label', 'headline', 'location', 'date', 'copy', 'ctaText', 'ctaUrl'], ['iconUrl']))
+    && optionalObject(value.education, item => simple(item, ['label', 'headline', 'body', 'ctaText', 'ctaUrl'], ['exampleContent']))
+    && optionalObject(value.socialLinks, item => simple(item, [], ['twitter', 'instagram', 'youtube']));
 }
 
 export function resolveNewsletterRenderInput(body: Record<string, unknown>): NewsletterRenderInput {
@@ -57,7 +79,8 @@ function collectUrl(value: unknown, urls: Set<string>): void {
   }
   if (value && typeof value === 'object') {
     for (const [key, nested] of Object.entries(value)) {
-      if (/url$/i.test(key) || key === 'href') collectUrl(nested, urls);
+      if ((/url$/i.test(key) || key === 'href') && typeof nested === 'string') collectUrl(nested, urls);
+      else if (nested && typeof nested === 'object') collectUrl(nested, urls);
     }
   }
 }

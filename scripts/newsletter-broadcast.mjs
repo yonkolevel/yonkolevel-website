@@ -149,6 +149,7 @@ async function main() {
     assert.equal(draft.segment_id ?? draft.audience_id, segmentId, 'Unexpected segment');
     assert.equal(draft.subject, subject, 'Subject changed');
     assert.equal(digest(draft.html), digest(html), 'Draft differs from current content; review and update it before sending');
+    assert.equal(draft.text, toPlainText(html), 'Draft plain text differs from current content; review and update it before sending');
     return draft;
   }
   if (mode === 'prepare') {

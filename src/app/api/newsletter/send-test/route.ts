@@ -6,6 +6,7 @@ import { Resend } from 'resend';
 import NewsletterEmail from '@/emails/NewsletterEmail';
 import {
   collectNewsletterAssetWarnings,
+  isNewsletterProps,
   resolveNewsletterRenderInput,
 } from '@/lib/newsletter/render';
 import { embedNewsletterTestImages } from '@/lib/newsletter/test-images';
@@ -38,6 +39,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid idempotency key.' }, { status: 400 });
   }
 
+  const pkg = body.package && typeof body.package === 'object' && !Array.isArray(body.package)
+    ? body.package as Record<string, unknown> : undefined;
+  if (('props' in body && !isNewsletterProps(body.props)) || (pkg && 'props' in pkg && !isNewsletterProps(pkg.props))) {
+    return NextResponse.json({ error: 'Invalid newsletter props.' }, { status: 400 });
+  }
   const renderInput = resolveNewsletterRenderInput(body);
   const subject = `[TEST] ${renderInput.subject}`;
   if (/[\r\n]/.test(subject)) return NextResponse.json({ error: 'Subject must be a single line.' }, { status: 400 });

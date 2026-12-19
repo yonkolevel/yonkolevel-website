@@ -8,9 +8,10 @@ export async function embedNewsletterTestImages(html: string) {
   const hosts = new Set(['localhost', '127.0.0.1', '[::1]', 'yonkolevel.com', 'www.yonkolevel.com']);
   if (process.env.NEXT_PUBLIC_SITE_URL) hosts.add(new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname);
   if (process.env.VERCEL_URL) hosts.add(new URL(`https://${process.env.VERCEL_URL}`).hostname);
-  const sources = Array.from(new Set(Array.from(html.matchAll(/<img[^>]+src="([^"]+)"/g), match => match[1])));
+  const sources = Array.from(new Set(Array.from(html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g), match => match[1])));
   const attachments: { filename: string; content: string; contentType: string; contentId: string }[] = [];
   const embeddedSources: string[] = [];
+  const contentIds = new Map<string, string>();
   const assetWarnings: string[] = [];
   let imageBytes = 0;
 
@@ -55,8 +56,12 @@ export async function embedNewsletterTestImages(html: string) {
       contentId,
     });
     embeddedSources.push(url.href);
-    html = html.replaceAll(source, `cid:${contentId}`);
+    contentIds.set(source, contentId);
   }
 
+  html = html.replace(/(<img\b[^>]*\ssrc=")([^"]+)(")/g, (match, before: string, source: string, after: string) => {
+    const contentId = contentIds.get(source);
+    return contentId ? `${before}cid:${contentId}${after}` : match;
+  });
   return { html, attachments, imageBytes, embeddedSources, assetWarnings };
 }

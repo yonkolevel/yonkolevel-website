@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import nextEnv from '@next/env';
 
-nextEnv.loadEnvConfig(process.cwd());
+nextEnv.loadEnvConfig(process.cwd(), true);
 const origin = process.env.NEWSLETTER_CHECK_ORIGIN ?? 'http://127.0.0.1:3000';
 assert.ok(process.env.INTERNAL_SECRET, 'INTERNAL_SECRET is required for the preview API');
 
@@ -103,6 +103,12 @@ assert.ok(testPreview.result.imageBytes < 500 * 1024);
 assert.ok(testPreview.result.htmlBytes < 102 * 1024);
 assert.equal((await dryRunTest()).result.idempotencyKey, testPreview.result.idempotencyKey, 'Identical requests must deduplicate');
 assert.notEqual((await dryRunTest({ subject: 'Different test subject' })).result.idempotencyKey, testPreview.result.idempotencyKey, 'Changed content must not collide with an older test');
+for (const invalid of [{ ...minimal, appUpdates: [null] }, { ...minimal, shopPicks: [null] }, { ...minimal, biggestNews: { variant: 'changelog', items: [null] } }]) {
+  assert.equal((await dryRunTest({ props: invalid })).response.status, 400);
+  assert.equal((await dryRunTest({ package: { props: invalid } })).response.status, 400);
+}
+const nestedWarning = await dryRunTest({ embedImages: false, props: { ...minimal, appUpdates: [{ ...feature, imageUrl: 'http://localhost:3000/image.png' }] } });
+assert.ok(nestedWarning.result.assetWarnings.some(warning => warning.includes('localhost:3000/image.png')));
 const minimalTest = await dryRunTest({ props: minimal });
 const revisedTest = await dryRunTest({ props: { ...minimal, editorialNote: 'A revised draft.' } });
 assert.equal(minimalTest.response.status, 200);
