@@ -22,7 +22,7 @@ export default function WallpaperSection() {
       <div className='mb-10 md:mb-12'>
         <h2 className={`${HEADING} text-white`}>Wallpapers</h2>
         <p className='mt-3 max-w-2xl text-white/70'>
-          A little piece of Midicircuit history for your screens. Download the original Circuits cover art by Délcio Baptista for free.
+          A little piece of Midicircuit legacy, turned into wallpapers. We took the original Circuits cover art by Délcio Baptista and made it available to download for free.
         </p>
       </div>
       <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
