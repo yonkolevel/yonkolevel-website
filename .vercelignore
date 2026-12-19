@@ -1,0 +1,7 @@
+# Keep local credentials and newsletter review/send receipts out of CLI deployments.
+.env*
+.email-output/
+docs/marketing/newsletter/
+.claude/
+.cursor/
+*.tsbuildinfo

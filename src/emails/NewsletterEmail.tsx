@@ -25,6 +25,7 @@ interface S1Feature {
   headline: string;
   imageUrl?: string;
   imageAlt?: string;
+  supportingImage?: { url: string; alt: string; caption: string };
   copy: string;
   ctaText: string;
   ctaUrl: string;
@@ -79,6 +80,8 @@ interface Education {
 
 interface CulturalPick {
   thumbnailUrl?: string;
+  imageUrl?: string;
+  imageAlt?: string;
   title: string;
   url: string;
   note: string;
@@ -86,17 +89,22 @@ interface CulturalPick {
 
 export interface NewsletterEmailProps {
   theme?: Theme;
+  logoUrl?: string;
   issueNumber: string;
   issueDate: string;
   editorialNote?: string;
+  editorialAuthor?: { name: string; url: string };
   biggestNews: S1;
+  appUpdates?: S1Feature[];
   adjacentNews?: AdjacentNews;
   posts?: BlogPost[];
   education?: Education;
+  shopPicks?: CulturalPick[];
   culturalPicks: CulturalPick[];
   socialLinks?: { twitter?: string; instagram?: string; youtube?: string };
   unsubscribeUrl: string;
   preferencesUrl?: string;
+  mailingAddress?: string;
 }
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
@@ -219,14 +227,14 @@ function CtaNeutral({ t, href, children }: { t: Tokens; href: string; children: 
 
 // ─── S1 variants ─────────────────────────────────────────────────────────────
 
-function S1FeatureBlock({ t, data }: { t: Tokens; data: S1Feature }) {
+function S1FeatureBlock({ t, data, isLead = true }: { t: Tokens; data: S1Feature; isLead?: boolean }) {
   return (
     <>
       <Section className="yl-s" style={{ borderBottom: `1px solid ${t.border}` }}>
         <div style={innerWrapper}>
           <div style={{ padding: '60px 24px' }}>
             <AppTag>{data.appTag}</AppTag>
-            <Heading className="yl-tp" style={{ fontFamily: font.pixel, fontSize: '18px', fontWeight: 900, color: t.textPrimary, lineHeight: '1.4', margin: '12px 0 0' }}>
+            <Heading as={isLead ? 'h1' : 'h2'} className="yl-tp" style={{ fontFamily: font.pixel, fontSize: '18px', fontWeight: 900, color: t.textPrimary, lineHeight: '1.4', margin: '12px 0 0' }}>
               {data.headline}
             </Heading>
           </div>
@@ -234,10 +242,10 @@ function S1FeatureBlock({ t, data }: { t: Tokens; data: S1Feature }) {
       </Section>
 
       {data.imageUrl && (
-        <Section style={{ padding: '0', borderBottom: `1px solid ${t.border}` }}>
+        <Section className="yl-s" style={{ background: t.surface, padding: '0', borderBottom: `1px solid ${t.border}` }}>
           <div style={innerWrapper}>
-            <Img src={data.imageUrl} alt={data.imageAlt ?? data.headline} width="600" height="340"
-              style={{ display: 'block', width: '100%', height: '340px', objectFit: 'cover', objectPosition: 'top' }} />
+            <Img src={data.imageUrl} alt={data.imageAlt ?? data.headline} width="600"
+              style={{ display: 'block', width: '100%', height: 'auto' }} />
           </div>
         </Section>
       )}
@@ -248,6 +256,15 @@ function S1FeatureBlock({ t, data }: { t: Tokens; data: S1Feature }) {
             <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '14px', color: t.textSecondary, lineHeight: '1.6', margin: '0 0 16px' }}>
               {data.copy}
             </Text>
+            {data.supportingImage && (
+              <div style={{ margin: '24px 0' }}>
+                <Img src={data.supportingImage.url} alt={data.supportingImage.alt} width="552"
+                  style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '6px' }} />
+                <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '12px', color: t.textSecondary, lineHeight: '1.5', margin: '8px 0 0' }}>
+                  {data.supportingImage.caption}
+                </Text>
+              </div>
+            )}
             <CtaOrange href={data.ctaUrl}>{data.ctaText}</CtaOrange>
           </div>
         </div>
@@ -332,17 +349,22 @@ function S1MultiAppBlock({ t, data }: { t: Tokens; data: S1MultiApp }) {
 
 export default function NewsletterEmail({
   theme = 'light',
+  logoUrl = 'https://yonkolevel.com/images/logo.svg',
   issueNumber,
   issueDate,
   editorialNote,
+  editorialAuthor,
   biggestNews,
+  appUpdates,
   adjacentNews,
   posts,
   education,
+  shopPicks = [],
   culturalPicks,
   socialLinks,
   unsubscribeUrl,
   preferencesUrl,
+  mailingAddress,
 }: NewsletterEmailProps) {
   const t = theme === 'dark' ? darkTokens : lightTokens;
 
@@ -369,7 +391,7 @@ export default function NewsletterEmail({
                   <Column style={{ verticalAlign: 'middle' }}>
                     <Link href="https://yonkolevel.com">
                       <Img
-                        src="https://yonkolevel.com/images/logo.svg"
+                        src={logoUrl}
                         alt="Yonko Level"
                         width="130"
                         height="48"
@@ -390,9 +412,16 @@ export default function NewsletterEmail({
                 {editorialNote && (
                   <>
                     <Hr className="yl-hr" style={{ borderColor: t.border, margin: '16px 0 12px' }} />
-                    <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '13px', fontStyle: 'italic', color: t.textSecondary, lineHeight: '1.6', margin: 0 }}>
-                      {editorialNote}
-                    </Text>
+                    {editorialAuthor && (
+                      <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '13px', fontStyle: 'italic', color: t.textSecondary, lineHeight: '1.6', margin: '0 0 16px' }}>
+                        Hey, <Link href={editorialAuthor.url} style={{ color: t.orange, textDecoration: 'underline' }}>{editorialAuthor.name}</Link> here.
+                      </Text>
+                    )}
+                    {editorialNote.split('\n\n').map((paragraph, index) => (
+                      <Text key={index} className="yl-ts" style={{ fontFamily: font.body, fontSize: '13px', fontStyle: 'italic', color: t.textSecondary, lineHeight: '1.6', margin: index === 0 ? 0 : '16px 0 0' }}>
+                        {paragraph}
+                      </Text>
+                    ))}
                   </>
                 )}
               </div>
@@ -403,6 +432,15 @@ export default function NewsletterEmail({
           {biggestNews.variant === 'feature'   && <S1FeatureBlock   t={t} data={biggestNews} />}
           {biggestNews.variant === 'changelog' && <S1ChangelogBlock t={t} data={biggestNews} />}
           {biggestNews.variant === 'multi-app' && <S1MultiAppBlock  t={t} data={biggestNews} />}
+
+          {appUpdates && appUpdates.length > 0 && (
+            <>
+              <SectionLabel t={t}>App updates</SectionLabel>
+              {appUpdates.map((update) => (
+                <S1FeatureBlock key={update.appTag} t={t} data={update} isLead={false} />
+              ))}
+            </>
+          )}
 
           {/* ── S2: Adjacent News ── */}
           {adjacentNews && (
@@ -451,7 +489,7 @@ export default function NewsletterEmail({
                       <Row className="yl-post-row">
                         <Column className="yl-post-col-text" style={{ verticalAlign: 'top' }}>
                           <NeutralTag t={t}>{post.type}</NeutralTag>
-                          <Heading className="yl-tp" style={{ fontFamily: font.pixel, fontSize: '13px', fontWeight: 900, color: t.textPrimary, lineHeight: '1.5', margin: '8px 0 6px' }}>
+                          <Heading as="h2" className="yl-tp" style={{ fontFamily: font.pixel, fontSize: '13px', fontWeight: 900, color: t.textPrimary, lineHeight: '1.5', margin: '8px 0 6px' }}>
                             {post.headline}
                           </Heading>
                           <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '14px', color: t.textSecondary, lineHeight: '1.6', margin: '0 0 8px' }}>
@@ -514,20 +552,22 @@ export default function NewsletterEmail({
             </>
           )}
 
-          {/* ── S5: Cultural Recommendations ── */}
-          {culturalPicks.length > 0 && (
-            <>
-              <SectionLabel t={t}>What We're Into</SectionLabel>
+          {[
+            { label: 'From the shop', picks: shopPicks, thumbnailSize: 38 },
+            { label: "What We're Into", picks: culturalPicks, thumbnailSize: 96 },
+          ].map(({ label, picks, thumbnailSize }) => picks.length > 0 && (
+            <React.Fragment key={label}>
+              <SectionLabel t={t}>{label}</SectionLabel>
               <Section className="yl-s" style={{ borderBottom: `1px solid ${t.border}` }}>
                 <div style={innerWrapper}>
                   <div style={{ padding: '60px 24px' }}>
-                    {culturalPicks.slice(0, 3).map((pick, i) => (
+                    {picks.slice(0, 3).map((pick, i) => (
                       <React.Fragment key={i}>
                         {i > 0 && <Hr className="yl-hr" style={{ borderColor: t.border, margin: '12px 0' }} />}
                         <Row>
                           {pick.thumbnailUrl && (
-                            <Column style={{ width: '50px', verticalAlign: 'top', paddingTop: '2px' }}>
-                              <Img src={pick.thumbnailUrl} alt={pick.title} width="38" height="38" className="yl-img"
+                            <Column style={{ width: `${thumbnailSize + 12}px`, verticalAlign: 'top', paddingTop: '2px' }}>
+                              <Img src={pick.thumbnailUrl} alt={pick.title} width={thumbnailSize} height={thumbnailSize} className="yl-img"
                                 style={{ display: 'block', borderRadius: '6px', border: `1px solid ${t.border}` }} />
                             </Column>
                           )}
@@ -540,13 +580,17 @@ export default function NewsletterEmail({
                             </Text>
                           </Column>
                         </Row>
+                        {pick.imageUrl && (
+                          <Img src={pick.imageUrl} alt={pick.imageAlt ?? pick.title} width="552" className="yl-img"
+                            style={{ display: 'block', width: '100%', height: 'auto', marginTop: '16px', borderRadius: '6px' }} />
+                        )}
                       </React.Fragment>
                     ))}
                   </div>
                 </div>
               </Section>
-            </>
-          )}
+            </React.Fragment>
+          ))}
 
           {/* ── Footer ── */}
           <Section className="yl-footer" style={{ background: t.surface2 }}>
@@ -554,7 +598,7 @@ export default function NewsletterEmail({
               <div style={{ padding: '60px 24px', textAlign: 'center' }}>
                 <Link href="https://yonkolevel.com">
                   <Img
-                    src="https://yonkolevel.com/images/logo.svg"
+                    src={logoUrl}
                     alt="Yonko Level"
                     width="90"
                     height="33"
@@ -598,6 +642,11 @@ export default function NewsletterEmail({
                   {' · '}
                   <Link href="https://yonkolevel.com" className="yl-tt" style={{ color: t.textTertiary, textDecoration: 'none' }}>yonkolevel.com</Link>
                 </Text>
+                {mailingAddress && (
+                  <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '11px', color: t.textSecondary, lineHeight: '1.5', textAlign: 'center', margin: '0 0 8px' }}>
+                    {mailingAddress}
+                  </Text>
+                )}
                 <Text className="yl-tph" style={{ fontFamily: font.body, fontSize: '10px', color: t.textPlaceholder, textAlign: 'center', margin: 0 }}>
                   © {new Date().getFullYear()} Yonko Level Ltd.
                 </Text>
