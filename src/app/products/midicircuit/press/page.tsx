@@ -37,9 +37,9 @@ const factSheet = [
   {
     label: 'Description',
     value:
-      'A simple and approachable DAW in your pocket. Create beats, share songs with friends, and learn music. No experience needed.',
+      'Midicircuit helps beginners make beats, record music and share songs with friends.',
   },
-  { label: 'Platforms', value: 'iOS, iPad, macOS' },
+  { label: 'Platforms', value: 'iPhone, iPad, Mac and Android' },
   { label: 'Developer', value: 'Yonko Level' },
   { label: 'Website', value: 'yonkolevel.com/products/midicircuit', href: 'https://yonkolevel.com/products/midicircuit' },
   { label: 'App Store', value: 'Download on the App Store', href: 'https://apps.apple.com/gb/app/midicircuit/id1558844679' },
@@ -220,11 +220,10 @@ export default function MidicircuitPressPage() {
                 {/* Download Assets */}
                 <section className='text-center'>
                   <h2 className='font-bold text-xl text-black mb-4'>
-                    Download Assets
+                    Media kit
                   </h2>
                   <p className='text-gray-700 mb-6'>
-                    Download the full media kit including high-resolution logos,
-                    screenshots, and photos.
+                    Includes high-resolution logos, screenshots and photos.
                   </p>
                   <a
                     href='https://drive.google.com/drive/folders/1sI_eXYnUwOqr32tyMww5PSB_phytKR8S?usp=drive_link'
@@ -232,7 +231,7 @@ export default function MidicircuitPressPage() {
                     rel='noopener noreferrer'
                     className='inline-block bg-black text-white font-pixel text-sm tracking-wider px-8 py-3 rounded-md hover:bg-black/80 transition-colors'
                   >
-                    DOWNLOAD ASSETS
+                    OPEN MEDIA KIT
                   </a>
                 </section>
 
@@ -242,7 +241,7 @@ export default function MidicircuitPressPage() {
                     Contact
                   </h2>
                   <p className='text-gray-700'>
-                    For press inquiries, please contact us at:
+                    For press enquiries, email:
                   </p>
                   <div className='bg-gray-50 p-4 rounded-lg mt-4'>
                     <p className='font-mono text-sm'>

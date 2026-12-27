@@ -76,7 +76,7 @@ export default async function BlogPost({ params }: Props) {
             href='/blog'
             className='inline-flex items-center text-sm text-white/50 hover:text-orange mb-12 transition-colors font-mono'
           >
-            ← BACK_TO_INDEX
+            ← All posts
           </Link>
 
           <header className='mb-16'>

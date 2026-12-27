@@ -22,7 +22,7 @@ export default function WallpaperSection() {
       <div className='mb-10 md:mb-12'>
         <h2 className={`${HEADING} text-white`}>Wallpapers</h2>
         <p className='mt-3 max-w-2xl text-white/70'>
-          A little piece of Midicircuit legacy, turned into wallpapers. We took the original Circuits cover art by Délcio Baptista and made it available to download for free.
+          Délcio Baptista created this artwork for the original Circuits covers in Midicircuit.
         </p>
       </div>
       <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
@@ -40,7 +40,7 @@ export default function WallpaperSection() {
             <div className='p-6'>
               <p className={`${LABEL} mb-2 text-[#FCC552]`}>Free download</p>
               <h3 className='text-xl font-semibold text-white'>{name}</h3>
-              <p className='mt-2 text-sm text-white/60'>Choose a size for your device:</p>
+              <p className='mt-2 text-sm text-white/60'>Choose your screen size:</p>
               <ul className='mt-4 grid gap-2 sm:grid-cols-2'>
                 {sizes.map(({ label, suffix }) => (
                   <li key={suffix}>

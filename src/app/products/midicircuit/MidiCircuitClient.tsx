@@ -24,7 +24,7 @@ export default function MidiCircuitClient() {
         product='midicircuit'
         name='Midicircuit'
         tagline='Learn, Create, Share'
-        description='A simple and approachable DAW in your pocket. Create beats, share songs with friends, and learn music. No experience needed. Circuits coming soon.'
+        description='Learn to make beats, record songs and share them with friends. No experience needed. Circuits are coming soon.'
         platforms='iPhone · iPad · Mac · Android'
         icon='/products/midicircuit/app-icon.png'
         color='#FF5C24'
@@ -49,7 +49,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Playgrounds'
-        description='A simple and approachable DAW that makes it easy to start creating. Record audio, lay down MIDI in real-time, mix your tracks, and export when you are ready. Comes loaded with sound packs from artists like 7th Wonder.'
+        description='Record audio and MIDI in real time, then mix and export your tracks. Try the included sound packs from artists like 7th Wonder.'
         image='/products/midicircuit/marketing/mc-appstore-playgrounds.jpg'
         imageAlt='Midicircuit song view on iPhone: drop in beats, stack melodies, make it yours'
         backgroundColor='#F9FAFB'
@@ -60,8 +60,8 @@ export default function MidiCircuitClient() {
       />
 
       <ProductContentSection
-        title='Whenever, Wherever'
-        description='Works on iPhone, iPad and Mac. Your projects sync across devices via iCloud. Pick up exactly where you left off.'
+        title='Sync with iCloud'
+        description='Start a song on your iPhone and pick it up on your iPad or Mac. Your projects sync automatically through iCloud.'
         image='/products/midicircuit/marketing/mc-appstore-anywhere.jpg'
         imageAlt='Midicircuit playgrounds on Mac: play freely, anywhere, anytime'
         backgroundColor='#F8FAFC'
@@ -72,7 +72,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Now on Android'
-        description='Midicircuit is on Google Play too, with the same Playgrounds, tracks and mixer. Start an idea on a phone and carry on wherever you make music.'
+        description='Download Midicircuit from Google Play to get the same Playgrounds, tracks and mixer on Android.'
         image='/products/midicircuit/marketing/mc-song.webp'
         imageAlt='Midicircuit song view with drum, melodic and bass tracks on an Android phone'
         backgroundColor='#121212'
@@ -84,7 +84,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Apple Entrepreneur Camp Alumni'
-        description={`We are honoured to have been selected as a mentee company at the Apple Entrepreneur Camp. We've learned so much from the best minds in tech, and are ready to take our app to the next level.`}
+        description={`Apple selected us for the camp, where we worked with mentors on Midicircuit.`}
         image='/products/midicircuit/press/photo-team-1.jpg'
         imageAlt='Ricardo and Delcio at Apple Entrepreneur Camp'
         imageClassName='rounded-lg'

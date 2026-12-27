@@ -41,8 +41,8 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 className={`${TITLE} text-white text-center mb-6 uppercase`}
               >
                 Debug MIDI events{' '}
-                <span className='text-[#FF5C24]'>Faster & Smarter</span> with
-                MIDIScout
+                <span className='text-[#FF5C24]'>on your Mac</span> with
+                MIDI Scout
               </motion.h1>
 
               {/* Download Button */}
