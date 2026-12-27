@@ -7,42 +7,10 @@ import { useState } from 'react';
 import Container from './Container';
 import DesktopOnly from './DesktopOnly';
 import MenuButton from './MenuButton';
-import NavLink from './NavLink/NavLink';
+import NavLink, { primaryLinks as PRODUCTS } from './NavLink/NavLink';
 import TabletAndBelow from './TabletAndBelow';
 import { usePostHog } from 'posthog-js/react';
 
-// Product navigation configuration
-const PRODUCTS = [
-  {
-    href: '/products/invisible-camera',
-    label: 'INVISIBLE CAMERA',
-    mobileLabel: 'INVISIBLE CAMERA',
-  },
-  {
-    href: '/products/midicircuit',
-    label: 'MIDICIRCUIT',
-    mobileLabel: 'MIDICIRCUIT',
-  },
-  {
-    href: '/studio',
-    label: 'STUDIO',
-    mobileLabel: 'STUDIO',
-  },
-  {
-    href: '/shop',
-    label: 'SHOP',
-    mobileLabel: 'SHOP',
-  },
-  {
-    href: '/blog',
-    label: 'BLOG',
-    mobileLabel: 'BLOG',
-  },
-] as const;
-
-// Shared constants
-const ACTIVE_COLOR = '#FF5C24';
-const INACTIVE_COLOR = '#F8FAFC';
 const DROPDOWN_CLOSE_DURATION = 150;
 const MENU_TRIGGER_ID = 'mobile-menu-trigger';
 const FULL_VIEWPORT_STYLE = {
@@ -58,12 +26,10 @@ interface IHeaderProps {}
 
 interface MenuListProps {
   onItemClick?: () => void;
-  isMobile?: boolean;
 }
 
 const MenuList: React.FunctionComponent<MenuListProps> = ({
   onItemClick,
-  isMobile = false,
 }) => {
   const pathname = usePathname();
   const posthog = usePostHog();
@@ -72,14 +38,14 @@ const MenuList: React.FunctionComponent<MenuListProps> = ({
     posthog?.capture('navigation_link_clicked', {
       label: productLabel,
       href: productHref,
-      device: isMobile ? 'mobile' : 'desktop',
+      device: 'mobile',
     });
     onItemClick?.();
   };
 
   return (
     <nav aria-label='Mobile navigation'>
-      <ul className='space-y-6'>
+      <ul className='space-y-3'>
         {PRODUCTS.map((product) => {
           const isActive = pathname === product.href;
           return (
@@ -87,11 +53,9 @@ const MenuList: React.FunctionComponent<MenuListProps> = ({
               <NavLink
                 href={product.href}
                 active={isActive}
-                color={isActive ? ACTIVE_COLOR : INACTIVE_COLOR}
-                arrowColor={ACTIVE_COLOR}
                 onClick={() => handleClick(product.label, product.href)}
               >
-                {isMobile ? product.mobileLabel : product.label}
+                {product.label}
               </NavLink>
             </li>
           );
@@ -256,7 +220,7 @@ const Header: React.FunctionComponent<IHeaderProps> = (props) => {
     <MotionConfig reducedMotion='user'>
       <header className='relative z-50 bg-black/80 backdrop-blur-sm border-b border-white/5'>
       <Container>
-        <div className='flex items-center justify-between py-6 md:py-8'>
+        <div className='flex items-center justify-between py-3'>
           {/* Logo */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -266,7 +230,7 @@ const Header: React.FunctionComponent<IHeaderProps> = (props) => {
           >
             <NextLink
               href='/'
-              className='group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black'
+              className='group flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black'
               onClick={handleLogoClick}
             >
               <div className='flex items-center gap-2'>
@@ -284,10 +248,6 @@ const Header: React.FunctionComponent<IHeaderProps> = (props) => {
                     alt='Yonko Level Logo'
                   />
                 </span>
-                {/* Optional: Add text logo variant for more impact */}
-                {/* <span className='hidden md:block font-pixel text-white text-sm tracking-wider opacity-60 group-hover:opacity-100 transition-opacity'>
-                  YONKO LEVEL
-                </span> */}
               </div>
             </NextLink>
           </motion.div>
@@ -296,32 +256,18 @@ const Header: React.FunctionComponent<IHeaderProps> = (props) => {
           <nav className='relative flex items-center' aria-label='Primary navigation'>
             <DesktopOnly>
               <div className='flex items-center gap-6 md:gap-8'>
-                {PRODUCTS.map((product, index) => {
-                  const isActive = pathname === product.href;
-                  return (
-                    <motion.div
-                      key={product.href}
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 * (index + 1), duration: 0.5 }}
-                    >
-                      <NavLink
-                        active={isActive}
-                        href={product.href}
-                        color={isActive ? ACTIVE_COLOR : INACTIVE_COLOR}
-                        onClick={() => {
-                          posthog?.capture('navigation_link_clicked', {
-                            label: product.label,
-                            href: product.href,
-                            device: 'desktop',
-                          });
-                        }}
-                      >
-                        {product.label}
-                      </NavLink>
-                    </motion.div>
-                  );
-                })}
+                {PRODUCTS.map(({ href, label }) => (
+                  <NavLink
+                    key={href}
+                    active={pathname === href}
+                    href={href}
+                    onClick={() => posthog?.capture('navigation_link_clicked', {
+                      label, href, device: 'desktop',
+                    })}
+                  >
+                    {label}
+                  </NavLink>
+                ))}
               </div>
             </DesktopOnly>
             <TabletAndBelow>
@@ -384,7 +330,7 @@ const Header: React.FunctionComponent<IHeaderProps> = (props) => {
               />
             </div>
             <div className='flex-1 flex flex-col justify-center items-center'>
-              <MenuList onItemClick={handleToggleMenu} isMobile />
+              <MenuList onItemClick={handleToggleMenu} />
             </div>
           </div>
         </div>

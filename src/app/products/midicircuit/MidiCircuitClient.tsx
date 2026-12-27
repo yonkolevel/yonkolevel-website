@@ -23,9 +23,8 @@ export default function MidiCircuitClient() {
       <ProductHero
         product='midicircuit'
         name='Midicircuit'
-        tagline='Learn, Create, Share'
-        description='A simple and approachable DAW in your pocket. Create beats, share songs with friends, and learn music. No experience needed. Circuits coming soon.'
-        platforms='iPhone · iPad · Mac · Android'
+        description='Make your first beat, record a song and share it with friends. Circuits are coming soon.'
+        platforms='iPhone, iPad, Mac and Android'
         icon='/products/midicircuit/app-icon.png'
         color='#FF5C24'
         render='/products/midicircuit/marketing/mc-devices.webp'
@@ -39,59 +38,45 @@ export default function MidiCircuitClient() {
       {/* Promotional Video Section */}
       <PromotionalVideoSection
         videoSource='/products/midicircuit/videos/promo-video.mp4'
-        // appName='MIDICIRCUIT'
-        // appDescription='Experience the future of music creation with our innovative MIDI circuit builder. Design, connect, and play with virtual circuits that respond to your creativity in real-time.'
-        // learnMoreLink='/products/midicircuit'
-        // backgroundColor='#000000'
-        overlayOpacity={0.4}
-        showControls={true}
       />
 
       <ProductContentSection
         title='Playgrounds'
-        description='A simple and approachable DAW that makes it easy to start creating. Record audio, lay down MIDI in real-time, mix your tracks, and export when you are ready. Comes loaded with sound packs from artists like 7th Wonder.'
+        description='Record audio and MIDI in real time, then mix and export your tracks. Playgrounds includes sound packs from artists like 7th Wonder.'
         image='/products/midicircuit/marketing/mc-appstore-playgrounds.jpg'
         imageAlt='Midicircuit song view on iPhone: drop in beats, stack melodies, make it yours'
         backgroundColor='#F9FAFB'
         textColor='text-black'
-        patternColor='#FF5C24'
-        showPixelEffect
         reverse
       />
 
       <ProductContentSection
-        title='Whenever, Wherever'
-        description='Works on iPhone, iPad and Mac. Your projects sync across devices via iCloud. Pick up exactly where you left off.'
+        title='Sync with iCloud'
+        description='Start a song on your iPhone and keep working on your iPad or Mac.'
         image='/products/midicircuit/marketing/mc-appstore-anywhere.jpg'
         imageAlt='Midicircuit playgrounds on Mac: play freely, anywhere, anytime'
         backgroundColor='#F8FAFC'
         textColor='text-black'
-        patternColor='#FF5C24'
-        showPixelEffect
       />
 
       <ProductContentSection
         title='Now on Android'
-        description='Midicircuit is on Google Play too, with the same Playgrounds, tracks and mixer. Start an idea on a phone and carry on wherever you make music.'
+        description='Get the same Playgrounds, tracks and mixer on Android through Google Play.'
         image='/products/midicircuit/marketing/mc-song.webp'
         imageAlt='Midicircuit song view with drum, melodic and bass tracks on an Android phone'
         backgroundColor='#121212'
         textColor='text-white'
-        patternColor='#FF5C24'
-        showPixelEffect
         reverse
       />
 
       <ProductContentSection
-        title='Apple Entrepreneur Camp Alumni'
-        description={`We are honoured to have been selected as a mentee company at the Apple Entrepreneur Camp. We've learned so much from the best minds in tech, and are ready to take our app to the next level.`}
+        title='Apple Entrepreneur Camp'
+        description='Apple selected Yonko Level for its Entrepreneur Camp mentorship programme.'
         image='/products/midicircuit/press/photo-team-1.jpg'
         imageAlt='Ricardo and Delcio at Apple Entrepreneur Camp'
         imageClassName='rounded-lg'
         backgroundColor='#F9FAFB'
         textColor='text-black'
-        patternColor='#FF5C24'
-        showPixelEffect
         reverse
       />
 

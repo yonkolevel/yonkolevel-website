@@ -1,35 +1,22 @@
 .navLink {
-  position: relative;
-  /* Family and size come from the NAV role in src/lib/typography.ts. */
-  transition: color 500ms, transform 500ms;
   display: flex;
-  color: theme('colors.blue2');
-}
-
-.navLink :hover {
-  color: theme('colors.blue1');
-}
-
-.navLink :visited {
-  color: theme('colors.blue2');
-}
-
-.navLink ::after {
-  transition: all 350ms ease-in;
-}
-
-.navLink .active,
-.navLink:hover {
-  /* color: theme('colors.blue2'); */
-  transform: translateX(0);
-}
-
-.navLink.white {
+  align-items: center;
+  min-height: 2.75rem;
   color: theme('colors.white');
+  transition: color 150ms;
+}
+
+.navLink:hover,
+.navLink[aria-current] {
+  color: theme('colors.orange');
+}
+
+.navLink[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .navLink:focus-visible {
-  border-radius: 2px;
   outline: 2px solid theme('colors.orange');
-  outline-offset: 6px;
+  outline-offset: 4px;
 }

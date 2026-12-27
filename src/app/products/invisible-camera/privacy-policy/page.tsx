@@ -21,7 +21,7 @@ const Page: React.FunctionComponent<PageProps> = (props) => {
       <section className='bg-white'>
         <div className='py-16'>
           <Container>
-            <div className='pb-16 text-center flex flex-col justify-center items-center'>
+            <div className='pb-6 text-center flex flex-col justify-center items-center'>
               <div>
                 <img
                   width={120}
@@ -33,7 +33,7 @@ const Page: React.FunctionComponent<PageProps> = (props) => {
             <div className='max-w-4xl mx-auto'>
               <div className='pb-10 text-center'>
                 <h1 className='font-body font-bold text-3xl text-black'>
-                  Privacy Policy
+                  Invisible Camera privacy policy
                 </h1>
                 <p className='text-sm text-gray-500 mt-4'>
                   Last updated:{' '}
@@ -44,7 +44,7 @@ const Page: React.FunctionComponent<PageProps> = (props) => {
                   })}
                 </p>
               </div>
-              <div className='prose prose-lg text-gray-700 space-y-6'>
+              <div className='prose prose-lg mx-auto text-gray-700 space-y-6'>
                 <section>
                   <h2 className='font-bold text-xl text-black mb-4'>
                     Overview

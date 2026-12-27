@@ -17,12 +17,12 @@ export default function PushPlaySupportPage() {
       <Container>
         <div className='max-w-4xl mx-auto'>
           <div className='pb-10 text-center'>
-            <p className='text-sm text-gray-500 mb-4'>Push Play · Early beta</p>
+            <p className='text-sm text-gray-500 mb-4'>Early beta</p>
             <h1 className='font-body font-bold text-3xl text-black'>
               Push Play support
             </h1>
           </div>
-          <div className='prose prose-lg text-gray-700 prose-headings:text-gray-900 prose-a:text-gray-900 prose-bullets:text-gray-600'>
+          <div className='prose prose-lg mx-auto text-gray-700 prose-headings:text-gray-900 prose-a:text-gray-900 prose-bullets:text-gray-600'>
             <p>
               Push Play is a two-deck DJ app for Mac, iPhone, and iPad, with MIDI
               mappings for Ableton Push 2 and Move. The early beta is for trying

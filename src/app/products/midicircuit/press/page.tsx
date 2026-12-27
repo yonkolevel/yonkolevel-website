@@ -61,7 +61,7 @@ export default function MidicircuitPressPage() {
         <div className='py-16'>
           <Container>
             {/* Header */}
-            <div className='pb-16 text-center flex flex-col justify-center items-center'>
+            <div className='pb-6 text-center flex flex-col justify-center items-center'>
               <div>
                 <img
                   width={120}
@@ -73,8 +73,16 @@ export default function MidicircuitPressPage() {
             <div className='max-w-4xl mx-auto'>
               <div className='pb-10 text-center'>
                 <h1 className='font-body font-bold text-3xl text-black'>
-                  Press Kit
+                  Midicircuit press kit
                 </h1>
+                <a
+                  href='https://drive.google.com/drive/folders/1sI_eXYnUwOqr32tyMww5PSB_phytKR8S?usp=drive_link'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='mt-6 inline-block rounded-md bg-black px-6 py-3 font-pixel text-white hover:bg-black/80'
+                >
+                  Download logos, screenshots and photos
+                </a>
               </div>
 
               <div className='space-y-16'>
@@ -85,7 +93,7 @@ export default function MidicircuitPressPage() {
                     {factSheet.map(({ label, value, href }) => (
                       <div key={label} className='contents'>
                         <dt className='text-gray-500 font-medium'>{label}</dt>
-                        <dd className='text-black'>
+                        <dd className='min-w-0 text-black [overflow-wrap:anywhere]'>
                           {href ? (
                             <a
                               href={href}
@@ -217,40 +225,14 @@ export default function MidicircuitPressPage() {
                   </div>
                 </section>
 
-                {/* Download Assets */}
-                <section className='text-center'>
-                  <h2 className='font-bold text-xl text-black mb-4'>
-                    Download Assets
-                  </h2>
-                  <p className='text-gray-700 mb-6'>
-                    Download the full media kit including high-resolution logos,
-                    screenshots, and photos.
-                  </p>
-                  <a
-                    href='https://drive.google.com/drive/folders/1sI_eXYnUwOqr32tyMww5PSB_phytKR8S?usp=drive_link'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='inline-block bg-black text-white font-pixel text-sm tracking-wider px-8 py-3 rounded-md hover:bg-black/80 transition-colors'
-                  >
-                    DOWNLOAD ASSETS
-                  </a>
-                </section>
-
                 {/* Contact */}
                 <section>
                   <h2 className='font-bold text-xl text-black mb-4'>
                     Contact
                   </h2>
-                  <p className='text-gray-700'>
-                    For press inquiries, please contact us at:
-                  </p>
-                  <div className='bg-gray-50 p-4 rounded-lg mt-4'>
-                    <p className='font-mono text-sm'>
-                      team@yonkolevel.com
-                      <br />
-                      Yonko Level
-                    </p>
-                  </div>
+                  <a className='text-blue-700 underline' href='mailto:team@yonkolevel.com'>
+                    team@yonkolevel.com
+                  </a>
                 </section>
               </div>
             </div>

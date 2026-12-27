@@ -60,8 +60,8 @@ export const BODY_SM = 'text-sm leading-normal';
 /** Eyebrow down to the heading it introduces. 20. */
 export const GAP_LABEL = 'mb-5';
 
-/** Section heading down to its copy. 40. */
-export const GAP_HEADING = 'mt-10';
+/** Section heading down to its copy. 24. */
+export const GAP_HEADING = 'mt-6';
 
 /** Marker down to the sub-head it introduces. 32. */
 export const GAP_MARKER = 'mt-[2rem]';
@@ -72,8 +72,8 @@ export const GAP_SUBHEAD = 'mt-5';
 /** Between the two blocks a panel is built from, once they stack. 40. */
 export const GAP_BLOCKS = 'gap-y-[2.5rem]';
 
-/** The rhythm a full-width section sits on. 80 → 112 → 160. */
-export const SECTION_Y = 'py-[5rem] md:py-[7rem] lg:py-[10rem]';
+/** The rhythm a full-width section sits on. 48 → 64. */
+export const SECTION_Y = 'py-12 md:py-16';
 
 /** The same rhythm for a section opening on a hairline, which sits flush. */
-export const SECTION_Y_RULED = 'pb-[5rem] md:pb-[7rem] lg:pb-[10rem]';
+export const SECTION_Y_RULED = 'pb-12 md:pb-16';

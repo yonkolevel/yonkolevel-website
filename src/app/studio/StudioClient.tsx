@@ -107,21 +107,18 @@ const trackRecord = [
 const engagements = [
   {
     Mark: AssessMark,
-    step: '01',
     title: 'Mobile Product Health Sprint',
     description:
       'We look at how your app is built, how it behaves in production and how your team develops and releases it. That covers architecture, crashes, performance, analytics, monitoring, testing and technical risk. You get a written assessment with priorities and practical next steps, whether we continue together or not.',
   },
   {
     Mark: BuildMark,
-    step: '02',
     title: 'Focused Build Partnership',
     description:
       'We agree on one clear outcome and work towards it together. That could be launching an app or website, building a technical prototype, adding a major feature, modernising a critical flow or making an existing product more reliable.',
   },
   {
     Mark: LeadMark,
-    step: '03',
     title: 'Fractional Product Engineering Lead',
     description:
       'Ricardo works with your team on technical direction, architecture, mentoring and production ownership, while continuing to write code. This is for teams that need senior engineering support without a full-time hire.',
@@ -185,7 +182,7 @@ const SECTION = `${HEADING} uppercase`;
  */
 function SectionGrid({ children }: { children: React.ReactNode }) {
   return (
-    <div className='grid grid-cols-1 gap-x-[3rem] gap-y-[4rem] border-t border-white/10 pt-[3.5rem] md:grid-cols-2 lg:gap-x-[5rem] lg:gap-y-[7.5rem] lg:pt-[6rem]'>
+    <div className='grid grid-cols-1 gap-12 border-t border-white/10 pt-12 md:grid-cols-2 lg:gap-16 lg:pt-16'>
       {children}
     </div>
   );
@@ -242,7 +239,7 @@ export default function StudioClient() {
     <div className='bg-black text-white'>
       {/* ---------------------------------------------------------------- HERO */}
       <section
-        className='relative flex items-center overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:min-h-screen'
+        className='relative flex items-center overflow-hidden bg-black py-12 md:py-16'
         aria-labelledby='studio-hero-title'
       >
         <Container>
@@ -251,7 +248,7 @@ export default function StudioClient() {
               color='#007AFF'
               side='full'
               className='relative z-40 mx-auto max-w-[900px]'
-              pad='p-[2rem] sm:p-10 md:p-14'
+              pad='px-7 py-14 sm:px-10 md:px-14'
               pixelSize={32}
               displacements={[
                 { row: 0, col: 0, displaceX: -2, displaceY: -1 },
@@ -277,9 +274,8 @@ export default function StudioClient() {
               </h1>
 
               <p className='mt-10 max-w-2xl text-lg leading-9 text-white md:text-xl'>
-                We build our own products and help you build yours. One
-                partnership at a time, with Ricardo hands-on from first chat
-                to launch.
+                Work directly with Ricardo to build or improve your app or website,
+                from the first conversation to launch.
               </p>
 
               <div className='mt-12 flex flex-col items-start'>
@@ -288,19 +284,14 @@ export default function StudioClient() {
                   onClick={() => posthog?.capture('studio_enquiry_cta_clicked')}
                   className={`inline-flex min-h-12 items-center rounded-full bg-black px-7 ${LABEL} tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue1`}
                 >
-                  Tell us what you’re building →
+                  Discuss a project →
                 </a>
-                <p
-                  className={`mt-6 ${LABEL} tracking-[0.14em] text-white/70`}
-                >
-                  For founders, product teams and brands.
-                </p>
               </div>
 
               {/* The pixel face carries no CJK glyphs, so this renders in the
                   body face with a normal line box, in font-pixel the metric
                   overrides on the fallback clip katakana. */}
-              <span className='mt-14 block font-body text-sm leading-normal tracking-[0.08em] text-white/50'>
+              <span lang='ja' className='mt-6 block font-body text-sm leading-normal tracking-[0.08em] text-white'>
                 ヨンコ・レベル・スタジオ
               </span>
             </PixelPanel>
@@ -335,9 +326,6 @@ export default function StudioClient() {
         <Container>
           <SectionGrid>
             <div>
-              <p className={`mb-5 ${LABEL} text-orange`}>
-                WHERE WE HELP
-              </p>
               <h2 id='expertise-title' className={`${SECTION} text-white`}>
                 What are you working on?
               </h2>
@@ -370,19 +358,15 @@ export default function StudioClient() {
 
       {/* ------------------------------------------------------------ EXPERTISE */}
       <section
-        className='overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:py-[10rem]'
+        className='overflow-hidden bg-black pb-12 md:pb-16'
         aria-labelledby='surfaces-title'
       >
         <Container>
           <div className='border-t border-white/10 pt-[4rem] lg:pt-[6rem]'>
             <div className='max-w-3xl'>
-              <p className={`mb-5 ${LABEL} text-orange`}>WHAT WE BRING</p>
               <h2 id='surfaces-title' className={`${SECTION} text-white`}>
-                We have the expertise you need
+                Native features, mobile apps and websites
               </h2>
-              <p className={`mt-10 ${BODY} text-white/70`}>
-                Native features, mobile apps and websites.
-              </p>
             </div>
 
             <div className='mt-14 grid grid-cols-1 gap-x-[3rem] gap-y-[4rem] md:grid-cols-3 lg:mt-20 lg:gap-x-[5rem]'>
@@ -402,7 +386,7 @@ export default function StudioClient() {
 
       {/* ---------------------------------------------------------- EXPERIENCE */}
       <section
-        className='overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:py-[10rem]'
+        className='overflow-hidden bg-black pb-12 md:pb-16'
         aria-labelledby='record-title'
       >
         <Container>
@@ -418,11 +402,8 @@ export default function StudioClient() {
                 { row: -1, col: -1, displaceX: 1, displaceY: 1 },
               ]}
             >
-              <p className={`mb-5 ${LABEL} text-black/70`}>
-                TRACK RECORD
-              </p>
               <h2 id='record-title' className={`${SECTION} text-black`}>
-                Some of the work behind the Studio
+                Studio experience
               </h2>
               <p className={`mt-10 ${BODY} text-black/80`}>
                 Some of this comes from our own products, and some from
@@ -452,7 +433,7 @@ export default function StudioClient() {
 
       {/* -------------------------------------------------------- HOW WE WORK */}
       <section
-        className='overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:py-[10rem]'
+        className='overflow-hidden bg-black pb-12 md:pb-16'
         aria-labelledby='work-title'
       >
         <Container>
@@ -468,9 +449,6 @@ export default function StudioClient() {
                 { row: -1, col: 3, displaceX: 0, displaceY: 3 },
               ]}
             >
-              <p className={`mb-5 ${LABEL} text-white/70`}>
-                ENGAGEMENTS
-              </p>
               <h2 id='work-title' className={`${SECTION} text-white`}>
                 How we can work together
               </h2>
@@ -483,13 +461,10 @@ export default function StudioClient() {
             </PixelPanel>
 
             <ol role='list' className='contents'>
-              {engagements.map(({ Mark, step, title, description }) => (
+              {engagements.map(({ Mark, title, description }) => (
                 <li key={title}>
                   <CellMarker>
-                    <div className='flex items-center gap-[1rem]'>
-                      <Mark className='h-12 w-12' />
-                      <p className={`${LABEL} text-white/40`}>{step}</p>
-                    </div>
+                    <Mark className='h-12 w-12' />
                   </CellMarker>
                   <h3 className={`mt-[2rem] ${SUBHEAD} text-white`}>
                     {title}
@@ -504,7 +479,7 @@ export default function StudioClient() {
 
       {/* ------------------------------------------------------------- FOUNDER */}
       <section
-        className='overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:py-[10rem]'
+        className='overflow-hidden bg-black pb-12 md:pb-16'
         aria-labelledby='founder-title'
       >
         <Container>
@@ -520,9 +495,6 @@ export default function StudioClient() {
                 { row: -1, col: -2, displaceX: 0, displaceY: 3 },
               ]}
             >
-              <p className={`mb-5 ${LABEL} text-white/70`}>
-                FOUNDER-LED
-              </p>
               <h2 id='founder-title' className={`${SECTION} text-white`}>
                 Hey, I’m Ricardo.
               </h2>
@@ -579,9 +551,6 @@ export default function StudioClient() {
                 { row: -1, col: 1, displaceX: 0, displaceY: 3 },
               ]}
             >
-              <p className={`mb-5 ${LABEL} text-black/70`}>
-                START A CONVERSATION
-              </p>
               <h2 id='enquiry-title' className={`${SECTION} text-black`}>
                 Tell us what you’re building
               </h2>
@@ -600,7 +569,7 @@ export default function StudioClient() {
                   onFocus={bump}
                   className={`inline-flex min-h-12 items-center rounded-full bg-black px-7 whitespace-nowrap ${LABEL} tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-originalYellow`}
                 >
-                  Start an email →
+                  Email Ricardo →
                 </a>
 
                 <div
@@ -627,7 +596,7 @@ export default function StudioClient() {
 
             <div>
               <CellMarker>
-                <p className={`${LABEL} text-white/40`}>
+                <p className={`${LABEL} text-white/70`}>
                   WHAT TO INCLUDE
                 </p>
               </CellMarker>

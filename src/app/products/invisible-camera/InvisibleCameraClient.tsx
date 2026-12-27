@@ -21,8 +21,7 @@ export default function InvisibleCameraClient() {
       <ProductHero
         product='invisible-camera'
         name='Invisible Camera'
-        tagline='For Moments, Not Menus'
-        description="Bypass Apple's Deep Fusion and Smart HDR for authentic, film-like photos. See exactly what you'll capture in real-time. No surprises, no post-processing. What you see is what you get."
+        description="Take film-like photos on your iPhone without Apple’s Deep Fusion or Smart HDR processing."
         platforms='iPhone'
         icon='/products/invisible-camera/app-icon.png'
         color='#F3B23F'
@@ -34,25 +33,21 @@ export default function InvisibleCameraClient() {
       />
 
       <ProductContentSection
-        title='Capture Life Instantly'
-        description='Real-time preview with curated film looks inspired by classic film stocks. Apply filters before you shoot and get predictable results: same shot, same result, every time.'
+        title='Preview film looks'
+        description='Choose a filter inspired by classic film stocks and see the result in the viewfinder before you shoot.'
         image='/products/invisible-camera/marketing/ic-mockup-2.webp'
         imageAlt='Invisible Camera viewfinder with the AMY film look, framing a studio session'
         backgroundColor='#F8FAFC'
         textColor='text-black'
-        patternColor='#F3B23F'
-        showPixelEffect
       />
 
       <ProductContentSection
-        title='Privacy First Design'
-        description='Your photos never leave your device. No accounts, no cloud uploads. We collect anonymous usage analytics to improve the app. Nothing more.'
+        title='Your photos stay on your device'
+        description='You don’t need an account. We collect anonymous usage analytics to improve the app.'
         image='/products/invisible-camera/marketing/ic-blue-frame.webp'
         imageAlt='Invisible Camera on iPhone with the viewfinder open'
         backgroundColor='#F9FAFB'
         textColor='text-black'
-        patternColor='#F3B23F'
-        showPixelEffect
         reverse
       />
 

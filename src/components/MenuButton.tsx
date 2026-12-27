@@ -20,7 +20,7 @@ const MenuButton: React.FunctionComponent<IMenuButtonProps> = ({
         isOpen
           ? 'bg-orange text-black hover:bg-white'
           : 'text-white hover:text-orange'
-      } transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black ${className}`}
+      } grid h-11 w-11 place-items-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-4 focus-visible:ring-offset-black ${className}`}
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
     >
       {!isOpen && <Menu />}

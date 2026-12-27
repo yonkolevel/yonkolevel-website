@@ -5,7 +5,7 @@ import * as React from 'react';
 import { usePostHog } from 'posthog-js/react';
 import Container from './Container';
 import PixelPanel from './PixelPanel';
-import { BODY, GAP_HEADING, LABEL, LEAD, TITLE } from '@/lib/typography';
+import { BODY, GAP_HEADING, TITLE } from '@/lib/typography';
 
 /**
  * Product page hero, in the same language as the homepage showcase and the
@@ -16,7 +16,6 @@ import { BODY, GAP_HEADING, LABEL, LEAD, TITLE } from '@/lib/typography';
 export default function ProductHero({
   product,
   name,
-  tagline,
   description,
   platforms,
   icon,
@@ -31,7 +30,6 @@ export default function ProductHero({
   /** analytics id, e.g. 'midicircuit' */
   product: string;
   name: string;
-  tagline: string;
   description: string;
   platforms: string;
   icon: string;
@@ -61,7 +59,7 @@ export default function ProductHero({
       )}
 
       <Container>
-        <div className='relative grid grid-cols-1 items-center gap-y-[3rem] py-[5rem] md:grid-cols-2 md:gap-x-[3rem] lg:min-h-[85vh] lg:gap-x-[5rem] lg:py-[7rem]'>
+        <div className='relative grid grid-cols-1 items-center gap-10 py-12 md:grid-cols-2 md:gap-12 lg:gap-16 lg:py-16'>
           <div>
             <div className='flex items-center gap-[1rem]'>
               <Image
@@ -72,7 +70,7 @@ export default function ProductHero({
                 height={64}
                 className='h-16 w-16 rounded-[14px]'
               />
-              <p className={`${LABEL} text-orange`}>
+              <p className='text-base text-white/80'>
                 {platforms}
               </p>
             </div>
@@ -80,15 +78,12 @@ export default function ProductHero({
             <h1 className={`mt-[2rem] ${TITLE} uppercase`}>
               {name}
             </h1>
-            <p className={`mt-[1rem] ${LEAD} text-white/60`}>
-              {tagline}
-            </p>
             <p className={`${GAP_HEADING} max-w-xl ${BODY} text-white/70`}>
               {description}
             </p>
 
             {(appStoreUrl || googlePlayUrl) && (
-              <div className='mt-[2.5rem] flex flex-wrap items-center gap-[1.25rem]'>
+              <div className='mt-6 flex flex-wrap items-center gap-3'>
                 {appStoreUrl && (
                   <a
                     target='_blank'

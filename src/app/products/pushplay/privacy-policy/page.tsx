@@ -24,7 +24,7 @@ export default function PushPlayPrivacyPolicyPage() {
               Last updated: <time dateTime='2026-10-25'>25 October 2026</time>
             </p>
           </div>
-          <div className='prose prose-lg text-gray-700 prose-headings:text-gray-900 prose-a:text-gray-900 prose-bullets:text-gray-600'>
+          <div className='prose prose-lg mx-auto text-gray-700 prose-headings:text-gray-900 prose-a:text-gray-900 prose-bullets:text-gray-600'>
             <h2>Overview</h2>
             <p>
               Yonko Level Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or

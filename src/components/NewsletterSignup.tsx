@@ -5,22 +5,21 @@ import { usePostHog } from 'posthog-js/react';
 import Container from './Container';
 import { HEADING, LABEL, SECTION_Y_RULED } from '@/lib/typography';
 
-type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
+type SubmitState = 'idle' | 'submitting' | 'success' | 'invalid' | 'error';
 
 export default function NewsletterSignup() {
   const posthog = usePostHog();
   const [email, setEmail] = React.useState('');
   const [website, setWebsite] = React.useState('');
   const [state, setState] = React.useState<SubmitState>('idle');
-  const [message, setMessage] = React.useState('');
 
   const statusMessageId = 'newsletter-signup-status';
   const emailHelpId = 'newsletter-email-help';
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (state === 'submitting') return;
     setState('submitting');
-    setMessage('');
 
     try {
       const response = await fetch('/api/newsletter/subscribe', {
@@ -33,18 +32,17 @@ export default function NewsletterSignup() {
           website,
         }),
       });
-      const body = await response.json().catch(() => ({}));
-
       if (!response.ok) {
-        throw new Error(body.error ?? 'Could not subscribe right now.');
+        setState(response.status === 400 ? 'invalid' : 'error');
+        posthog?.capture('newsletter_subscribe_failed', { source: 'homepage-newsletter-section' });
+        return;
       }
 
       setState('success');
       setEmail('');
       posthog?.capture('newsletter_subscribed', { source: 'homepage-newsletter-section' });
-    } catch (error) {
+    } catch {
       setState('error');
-      setMessage(error instanceof Error ? error.message : 'Could not subscribe right now.');
       posthog?.capture('newsletter_subscribe_failed', { source: 'homepage-newsletter-section' });
     }
   }
@@ -52,19 +50,15 @@ export default function NewsletterSignup() {
   return (
     <section className={`bg-black ${SECTION_Y_RULED}`}>
       <Container>
-        <div className='grid grid-cols-1 gap-x-[3rem] gap-y-[4rem] border-t border-white/10 pt-[3.5rem] lg:grid-cols-[0.85fr_1fr] lg:gap-x-[5rem] lg:pt-[6rem]'>
+        <div className='grid grid-cols-1 gap-6 border-t border-white/10 pt-12 lg:grid-cols-2 lg:gap-12 lg:pt-16'>
           <div className='max-w-xl'>
-            <p className={`${LABEL} text-orange mb-5`}>Newsletter</p>
-            <h2 className={`${HEADING} text-white`}>
-              Field notes from the Yonko Level lab.
-            </h2>
+            <h2 className={`${HEADING} text-white`}>Newsletter</h2>
             <p id={emailHelpId} className='text-white/60 text-base md:text-lg leading-8 mt-4'>
-              Occasional updates on our apps, launches, prototypes, and the weird little decisions behind them.
-              Midicircuit, Invisible Camera, and whatever we ship next.
+              Get occasional emails about new apps, updates and prototypes.
             </p>
           </div>
 
-          <form onSubmit={onSubmit} className='max-w-3xl lg:pt-16'>
+          <form onSubmit={onSubmit}>
             <div className='hidden' aria-hidden='true'>
               <label htmlFor='newsletter-website'>Website</label>
               <input
@@ -78,10 +72,10 @@ export default function NewsletterSignup() {
               />
             </div>
 
-            <div className='flex flex-col gap-4 sm:flex-row'>
-              <label htmlFor='newsletter-email' className='sr-only'>
-                Email address
-              </label>
+            <label htmlFor='newsletter-email' className='mb-2 block text-sm text-white'>
+              Email address
+            </label>
+            <div className='flex flex-col gap-3 sm:flex-row'>
               <input
                 id='newsletter-email'
                 name='email'
@@ -90,35 +84,41 @@ export default function NewsletterSignup() {
                 autoComplete='email'
                 required
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder='you@example.com'
+                readOnly={state === 'submitting'}
+                spellCheck={false}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setState('idle');
+                }}
                 aria-describedby={`${emailHelpId} ${statusMessageId}`}
-                aria-invalid={state === 'error'}
-                className='min-h-16 flex-1 border border-white/10 bg-white/[0.06] px-5 text-lg text-white outline-none transition-colors placeholder:text-white/35 focus:border-orange/70 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/20'
+                aria-invalid={state === 'invalid'}
+                className='min-h-12 min-w-0 flex-1 border border-white/50 bg-white/5 px-5 text-base text-white outline-none transition-colors focus:border-orange/70 focus:bg-white/[0.09] focus:ring-2 focus:ring-orange/20'
               />
 
               <button
                 type='submit'
                 disabled={state === 'submitting'}
-                className='min-h-16 bg-white px-8 ${LABEL} text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:opacity-60 disabled:cursor-not-allowed sm:min-w-48'
+                className={`min-h-12 bg-white px-6 ${LABEL} text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:opacity-60 disabled:cursor-not-allowed sm:min-w-44`}
               >
                 {state === 'submitting' ? 'Subscribing…' : 'Subscribe'}
               </button>
             </div>
 
-            <div id={statusMessageId} className='mt-4 min-h-6' aria-live='polite'>
+            <p className='mt-3 text-sm text-white/70'>
+              We only use your email for this newsletter. We won’t share it. Unsubscribe anytime.
+            </p>
+            <div id={statusMessageId} className='mt-2 min-h-6' aria-live='polite'>
               {state === 'success' && (
-                <p className='text-sm text-green-300'>You’re on the list. Welcome aboard.</p>
+                <p className='text-sm text-green-300'>You’re subscribed.</p>
+              )}
+              {state === 'invalid' && (
+                <p className='text-sm text-red-300'>Check your email address and try again.</p>
               )}
               {state === 'error' && (
-                <p className='text-sm text-red-300'>{message}</p>
+                <p className='text-sm text-red-300'>Couldn’t subscribe. Please try again.</p>
               )}
             </div>
 
-            <p className='mt-2 max-w-2xl text-sm leading-7 text-white/40'>
-              We’ll only use your email for Yonko Level notes. No sharing, no surprise campaigns,
-              and you can unsubscribe whenever.
-            </p>
           </form>
         </div>
       </Container>

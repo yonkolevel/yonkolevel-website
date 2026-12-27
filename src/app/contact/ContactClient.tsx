@@ -18,11 +18,12 @@ export default function ContactClient() {
 
   return (
     <Container>
-      <div className='grid grid-cols-2 gap-10'>
+      <div className='grid grid-cols-2 gap-6 py-12 text-white md:gap-10 md:py-16'>
         <div className='col-span-2 md:col-span-1'>
-          <h1 className={`${TITLE} text-blue2`}>
-            What can we do for you?
-          </h1>
+          <h1 className={TITLE}>Contact us</h1>
+          <a href='mailto:team@yonkolevel.com' className='mt-4 inline-block text-orange underline underline-offset-4'>
+            team@yonkolevel.com
+          </a>
         </div>
         <div className='col-span-2 md:col-span-1'>
           <Widget

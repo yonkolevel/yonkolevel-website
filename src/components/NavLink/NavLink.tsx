@@ -1,51 +1,23 @@
-import * as React from 'react';
-import styles from './navlink.module.css';
-import config from '../../../tailwind.config';
 import Link from 'next/link';
 import { NAV } from '@/lib/typography';
+import styles from './navlink.module.css';
 
-enum Variant {
-  blue,
-  orange,
-  yellow,
-}
+export const primaryLinks = [
+  { href: '/products/invisible-camera', label: 'INVISIBLE CAMERA' },
+  { href: '/products/midicircuit', label: 'MIDICIRCUIT' },
+  { href: '/studio', label: 'STUDIO' },
+  { href: '/shop', label: 'SHOP' },
+  { href: '/blog', label: 'BLOG' },
+];
 
-const arrowColor = {
-  blue: '#F8FAFC',
-  orange: '#F8FAFC',
-  yellow: '#0C5DA8',
-};
+type NavLinkProps = React.ComponentProps<typeof Link> & { active: boolean };
 
-interface INavLinkProps {
-  active?: boolean;
-  arrowColor?: String;
-}
-
-const NavLink: React.FunctionComponent<INavLinkProps & any> = ({
-  children,
-  active,
-  arrowColor = '#0C5DA8',
-  href,
-  color,
-  ...props
-}) => {
+export default function NavLink({ active, className = '', ...props }: NavLinkProps) {
   return (
     <Link
-      href={href}
-      className={`${styles.navLink} white ${active ? 'active' : ''} ${NAV}`}
-      aria-current={active ? 'page' : undefined}
       {...props}
-      style={{ color: color }}
-    >
-      <svg
-        xmlns='http://www.w3.org/2000/svg'
-        width='11'
-        height='19'
-        className={`${styles.navLinkArrow}`}
-      ></svg>
-      {children}
-    </Link>
+      className={`${styles.navLink} ${NAV} ${className}`}
+      aria-current={active ? 'page' : undefined}
+    />
   );
-};
-
-export default NavLink;
+}

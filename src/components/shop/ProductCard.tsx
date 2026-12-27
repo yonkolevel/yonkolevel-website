@@ -1,23 +1,18 @@
 'use client';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { LABEL, SUBHEAD } from '@/lib/typography';
 import { usePostHog } from 'posthog-js/react';
+import { LABEL, SUBHEAD } from '@/lib/typography';
 import { formatPrice } from '@/lib/shop/utils';
 import type { ClientProduct } from '@/lib/shop/types';
 
-interface ProductCardProps {
-  product: ClientProduct;
-}
-
-export default function ProductCard({ product }: ProductCardProps) {
-  const [loading, setLoading] = useState(false);
+export default function ProductCard({ product }: { product: ClientProduct }) {
+  const [checkout, setCheckout] = useState<'idle' | 'pending' | 'failed'>('idle');
   const posthog = usePostHog();
 
   const handleBuy = async () => {
-    setLoading((prev) => true);
-
+    if (checkout === 'pending') return;
+    setCheckout('pending');
     posthog?.capture('shop_product_buy_clicked', {
       product_id: product.id,
       product_name: product.name,
@@ -31,31 +26,17 @@ export default function ProductCard({ product }: ProductCardProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ productId: product.id }),
       });
-
       const data = await response.json();
-
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        console.error('Checkout failed:', data);
-        setLoading((prev) => false);
-      }
-    } catch (error) {
-      console.error('Checkout error:', error);
-      setLoading((prev) => false);
+      if (!response.ok || !data.url) throw new Error('Checkout unavailable');
+      window.location.href = data.url;
+    } catch {
+      setCheckout('failed');
     }
   };
 
   return (
-    <motion.div
-      className='group bg-white/5 rounded-lg overflow-hidden flex flex-col transition-colors duration-300'
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Image with scanline overlay */}
-      <div className='relative aspect-[3/4] overflow-hidden'>
+    <article className='flex flex-col overflow-hidden rounded-lg bg-white/5 text-white'>
+      <div className='relative aspect-[3/4]'>
         <Image
           src={product.image}
           alt={product.name}
@@ -64,53 +45,35 @@ export default function ProductCard({ product }: ProductCardProps) {
           sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
         />
       </div>
-
-      <div className='p-5 flex flex-col flex-1 gap-3'>
-        {/* Retro badges */}
-        <div className='flex items-center gap-2'>
-          <span className={`${LABEL} px-2 py-1 border border-[#FCC552]/40 text-[#FCC552]`}>
-            {product.type === 'physical' ? '◆ ITEM' : '◆ DLC'}
-          </span>
-          {product.series ? (
-            <span className={`${LABEL} px-2 py-1 border border-white/20 text-white/50`}>
-              COLLECTION {product.series}
-            </span>
-          ) : null}
-        </div>
-
-        <h3 className={`${SUBHEAD} text-white`}>
-          {product.name}
-        </h3>
-
-        <p className='text-white/60 text-sm flex-1'>
-          {product.description}
-        </p>
-
-        <div className='flex items-center justify-between mt-2'>
+      <div className='flex flex-1 flex-col gap-3 p-5'>
+        <h3 className={SUBHEAD}>{product.name}</h3>
+        {product.series && <p className='text-sm text-white/70'>{product.series}</p>}
+        <p className='flex-1 text-sm text-white/80'>{product.description}</p>
+        <div className='mt-2 flex flex-wrap items-center justify-between gap-3'>
           <div>
-            <span className={`${SUBHEAD} text-[#FCC552]`}>
-              {formatPrice(product.price)}
+            <span className='text-lg font-semibold tabular-nums'>{formatPrice(product.price)}</span>
+            <span className='block text-sm text-white/70'>
+              {product.type === 'physical' ? '+ shipping' : 'Digital download'}
             </span>
-            {product.type === 'physical' ? (
-              <span className={`${LABEL} text-white/40 block`}>+ shipping</span>
-            ) : null}
           </div>
-
           {product.soldOut ? (
-            <span className={`${LABEL} px-6 py-2 border-2 border-white/20 text-white/30 cursor-not-allowed`}>
-              SOLD OUT
-            </span>
+            <span className='text-white/80'>Sold out</span>
           ) : (
             <button
+              type='button'
               onClick={handleBuy}
-              disabled={loading}
-              className={`${LABEL} px-6 py-2 bg-[#FCC552] text-black border-2 border-[#FCC552] hover:bg-transparent hover:text-[#FCC552] active:translate-y-[2px] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed`}
+              disabled={checkout === 'pending'}
+              className={`${LABEL} min-h-11 w-1/2 rounded bg-originalYellow px-3 text-black transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-70`}
             >
-              {loading ? '...' : '► BUY'}
+              {checkout === 'pending' ? 'Opening…' : 'Buy'}
+              <span className='sr-only'> {product.name}</span>
             </button>
           )}
         </div>
+        {checkout === 'failed' && (
+          <p role='alert' className='text-sm text-red-300'>Couldn’t open checkout. Please try again.</p>
+        )}
       </div>
-    </motion.div>
+    </article>
   );
 }

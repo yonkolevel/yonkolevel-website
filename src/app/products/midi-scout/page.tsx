@@ -1,83 +1,29 @@
-/* eslint-disable @next/next/no-img-element */
-'use client';
-import { motion } from 'framer-motion';
-import Button from '@/components/Button';
+import Image from 'next/image';
 import Container from '@/components/Container';
-import { TITLE } from '@/lib/typography';
 import ProductImageSection from '@/components/ProductImageSection';
-import * as React from 'react';
+import { TITLE } from '@/lib/typography';
 
-interface IAboutUsPageProps {}
-
-const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
+export default function MidiScoutPage() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section className='bg-black relative overflow-hidden'>
+    <>
+      <section className='bg-black py-12 text-center text-white md:py-16'>
         <Container>
-          <div className='py-24 md:py-32 lg:py-40'>
-            <div className='text-center flex flex-col justify-center items-center'>
-              {/* App Icon */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6 }}
-                className='mb-12'
-              >
-                <img
-                  width={200}
-                  height={200}
-                  src='/products/midi-scout/icon.png'
-                  alt='MIDI Scout app icon'
-                  className='drop-shadow-2xl'
-                />
-              </motion.div>
-
-              {/* Title */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className={`${TITLE} text-white text-center mb-6 uppercase`}
-              >
-                Debug MIDI events{' '}
-                <span className='text-[#FF5C24]'>Faster & Smarter</span> with
-                MIDIScout
-              </motion.h1>
-
-              {/* Download Button */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className='text-center flex justify-center w-full mt-12'
-              >
-                <div className='w-full max-w-[320px]'>
-                  <Button variant='primary' className='w-full'>
-                    <a
-                      target='_blank'
-                      href='/midi-scout/downloads/midiscout.zip'
-                      className='block w-full'
-                    >
-                      Download for macOS
-                    </a>
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-          </div>
+          <Image src='/products/midi-scout/icon.png' alt='' width={120} height={120} className='mx-auto mb-4' />
+          <h1 className={TITLE}>MIDI Scout</h1>
+          <p className='mt-3 text-lg text-white/80'>Inspect and debug MIDI events on your Mac.</p>
+          <a
+            download
+            href='/midi-scout/downloads/midiscout.zip'
+            className='btn mt-6 rounded-full border-none bg-orange px-7 font-pixel text-black hover:bg-originalYellow'
+          >
+            Download for macOS
+          </a>
         </Container>
       </section>
-
-      {/* Promo Graphic Section */}
       <ProductImageSection
         image='/products/midi-scout/promo-graphic.png'
-        imageAlt='Screenshot of MIDI Scout with details of key features'
-        backgroundColor='#121212'
-        showPixelEffect
+        imageAlt='MIDI Scout event monitor and MIDI message details'
       />
-    </div>
+    </>
   );
-};
-
-export default AboutUsPage;
+}

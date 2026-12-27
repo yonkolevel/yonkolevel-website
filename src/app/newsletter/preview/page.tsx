@@ -2,6 +2,11 @@ import { Fragment } from 'react';
 import { sampleNewsletterData as newsletterSampleData } from '@/lib/newsletter/render';
 import { BODY, BODY_SM, HEADING, LABEL, LEAD, SUBHEAD, TITLE } from '@/lib/typography';
 
+// Email uses absolute URLs. Local web previews may run on another port.
+function previewImage(url: string) {
+  return url.replace(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?=\/images\/newsletter\/)/, '');
+}
+
 const tk = {
   surface:      '#111111',
   surface2:     '#191919',
@@ -88,7 +93,7 @@ function S1Feature({ data, isLead = true }: { data: S1Feature; isLead?: boolean 
         <div style={{ background: tk.surface }}>
           <div className={COL} style={{ maxWidth: '1200px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={data.imageUrl} alt={data.imageAlt ?? data.headline} style={{ display: 'block', width: '100%', height: 'auto' }} />
+            <img src={previewImage(data.imageUrl)} alt={data.imageAlt ?? data.headline} style={{ display: 'block', width: '100%', height: 'auto' }} />
           </div>
         </div>
       )}
@@ -97,7 +102,7 @@ function S1Feature({ data, isLead = true }: { data: S1Feature; isLead?: boolean 
         {data.supportingImage && (
           <figure style={{ margin: '24px 0' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={data.supportingImage.url} alt={data.supportingImage.alt} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '6px' }} />
+            <img src={previewImage(data.supportingImage.url)} alt={data.supportingImage.alt} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '6px' }} />
             <figcaption className={BODY} style={{ color: tk.ts, fontSize: '14px', marginTop: '8px' }}>{data.supportingImage.caption}</figcaption>
           </figure>
         )}
@@ -168,7 +173,7 @@ export default function NewsletterPreviewPage() {
         <div className={`${COL} py-8 sm:py-10 lg:py-12`} style={{ maxWidth: '1200px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <a href="https://yonkolevel.com"><img src="https://yonkolevel.com/images/logo.svg" alt="Yonko Level" style={{ display: 'block', width: '130px', height: '48px' }} /></a>
+            <a href="https://yonkolevel.com"><img src="/images/logo.svg" alt="Yonko Level" style={{ display: 'block', width: '130px', height: '48px' }} /></a>
             <div style={{ textAlign: 'right' }}>
               <p className={LABEL} style={{ color: tk.tt, margin: 0 }}>{d.issueNumber}</p>
               <p className={LABEL} style={{ color: tk.tt, margin: '2px 0 0' }}>{d.issueDate}</p>
@@ -223,7 +228,7 @@ export default function NewsletterPreviewPage() {
                   {post.thumbnailUrl && (
                     <div className="mt-[1rem] sm:mt-0 sm:flex-[0_0_calc(40%-32px)]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={post.thumbnailUrl} alt={post.headline} className="w-full rounded-lg object-cover" style={{ aspectRatio: '16/9', border: `1px solid ${tk.border}` }} />
+                      <img src={previewImage(post.thumbnailUrl)} alt={post.headline} className="w-full rounded-lg object-cover" style={{ aspectRatio: '16/9', border: `1px solid ${tk.border}` }} />
                     </div>
                   )}
                 </div>
@@ -274,7 +279,7 @@ export default function NewsletterPreviewPage() {
                     <div style={{ display: 'flex', gap: '12px', alignItems: 'stretch' }}>
                       {pick.thumbnailUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={pick.thumbnailUrl} alt={pick.title} width={thumbnailSize} height={thumbnailSize} style={{ width: thumbnailSize, height: thumbnailSize, borderRadius: '6px', objectFit: 'cover', border: `1px solid ${tk.border}`, flexShrink: 0 }} />
+                        <img src={previewImage(pick.thumbnailUrl)} alt={pick.title} width={thumbnailSize} height={thumbnailSize} style={{ width: thumbnailSize, height: thumbnailSize, borderRadius: '6px', objectFit: 'cover', border: `1px solid ${tk.border}`, flexShrink: 0 }} />
                       )}
                       <div>
                         <a href={pick.url} className={`${LEAD} normal-case`} style={{ color: tk.tp, textDecoration: 'none', display: 'block', marginBottom: '6px' }}>{pick.title}</a>
@@ -283,7 +288,7 @@ export default function NewsletterPreviewPage() {
                     </div>
                     {pick.imageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={pick.imageUrl} alt={pick.imageAlt ?? pick.title} style={{ display: 'block', width: '100%', height: 'auto', marginTop: '16px', borderRadius: '6px' }} />
+                      <img src={previewImage(pick.imageUrl)} alt={pick.imageAlt ?? pick.title} style={{ display: 'block', width: '100%', height: 'auto', marginTop: '16px', borderRadius: '6px' }} />
                     )}
                   </div>
                 </div>
@@ -297,15 +302,15 @@ export default function NewsletterPreviewPage() {
       <div style={{ background: tk.surface2 }}>
         <div className={`${COL} ${PAD}`} style={{ maxWidth: '1200px', textAlign: 'center' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <a href="https://yonkolevel.com" style={{ display: 'inline-block', marginBottom: '16px' }}><img src="https://yonkolevel.com/images/logo.svg" alt="Yonko Level" style={{ width: '90px', height: '33px', display: 'block', margin: '0 auto' }} /></a>
+          <a href="https://yonkolevel.com" style={{ display: 'inline-block', marginBottom: '16px' }}><img src="/images/logo.svg" alt="Yonko Level" style={{ width: '90px', height: '33px', display: 'block', margin: '0 auto' }} /></a>
           <div style={{ marginBottom: '16px' }}>
             <CtaNeutral href="https://yonkolevel.com">Visit yonkolevel.com</CtaNeutral>
           </div>
           {d.socialLinks && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '16px' }}>
-              {d.socialLinks.twitter   && <a href={d.socialLinks.twitter}   className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>&#120143;</a>}
-              {d.socialLinks.instagram && <a href={d.socialLinks.instagram} className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>IG</a>}
-              {d.socialLinks.youtube   && <a href={d.socialLinks.youtube}   className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>YT</a>}
+              {d.socialLinks.twitter   && <a aria-label="X (Twitter)" href={d.socialLinks.twitter}   className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>&#120143;</a>}
+              {d.socialLinks.instagram && <a aria-label="Instagram" href={d.socialLinks.instagram} className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>IG</a>}
+              {d.socialLinks.youtube   && <a aria-label="YouTube" href={d.socialLinks.youtube}   className={LABEL} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: tk.surface3, border: `1px solid ${tk.borderStrong}`, color: tk.ts, textDecoration: 'none' }}>YT</a>}
             </div>
           )}
           <hr style={{ borderColor: tk.border, marginBottom: '14px' }} />

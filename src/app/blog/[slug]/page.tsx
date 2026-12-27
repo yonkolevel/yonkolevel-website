@@ -69,18 +69,18 @@ export default async function BlogPost({ params }: Props) {
   const post = getPostBySlug(slug);
 
   return (
-    <main className='min-h-screen bg-black text-white pt-32 pb-20'>
+    <div className='bg-black py-12 text-white md:py-16'>
       <Container>
         <article className='max-w-3xl mx-auto'>
           <Link
             href='/blog'
-            className='inline-flex items-center text-sm text-white/50 hover:text-orange mb-12 transition-colors font-mono'
+            className='inline-flex items-center text-sm text-white/75 hover:text-orange mb-6 transition-colors'
           >
-            ← BACK_TO_INDEX
+            ← All posts
           </Link>
 
-          <header className='mb-16'>
-            <time className='font-mono text-sm text-orange mb-4 block'>
+          <header className='mb-10'>
+            <time className='text-sm text-white/70 mb-3 block'>
               {post.frontMatter.date}
             </time>
             <h1 className={`${TITLE} mb-8`}>
@@ -90,18 +90,18 @@ export default async function BlogPost({ params }: Props) {
 
           <div
             className='prose prose-invert prose-lg max-w-none
-            prose-headings:font-pixel prose-headings:font-[900] prose-h2:text-2xl prose-h3:text-xl
+            text-white/80 prose-headings:text-white prose-strong:text-white prose-th:text-white prose-headings:font-pixel prose-headings:font-[900] prose-h2:text-2xl prose-h3:text-xl
             prose-p:text-white/80
-            prose-a:text-orange prose-a:no-underline hover:prose-a:underline
+            prose-a:text-orange prose-a:underline-offset-4 hover:prose-a:text-white
             prose-code:text-white/90 prose-code:bg-white/10 prose-code:px-1 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
             prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/10 prose-pre:rounded-lg
-            prose-blockquote:border-l-orange prose-blockquote:text-white/60
-            prose-table:border-collapse prose-th:border prose-th:border-white/20 prose-th:px-4 prose-th:py-2 prose-th:bg-white/5 prose-td:border prose-td:border-white/20 prose-td:px-4 prose-td:py-2'
+            prose-blockquote:border-l-0 prose-blockquote:pl-0 prose-blockquote:text-white/80
+            prose-table:border-collapse prose-th:border prose-th:border-white/20 prose-th:px-3 prose-th:py-2 prose-th:bg-white/5 prose-td:border prose-td:border-white/20 prose-td:px-3 prose-td:py-2'
           >
             <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} components={mdxComponents} />
           </div>
         </article>
       </Container>
-    </main>
+    </div>
   );
 }

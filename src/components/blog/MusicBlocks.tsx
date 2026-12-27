@@ -19,18 +19,10 @@ function SourceBlock({ code, children }: { code: string; children: ReactNode }) 
     <div style={{ margin: '32px 0' }}>
       {children}
       <button
+        type='button'
+        aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        style={{
-          marginTop: 12,
-          background: 'transparent',
-          border: '1px solid rgba(255,255,255,0.15)',
-          color: 'rgba(255,255,255,0.5)',
-          borderRadius: 4,
-          padding: '6px 14px',
-          fontSize: 13,
-          cursor: 'pointer',
-          fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace',
-        }}
+        className='mt-3 min-h-11 rounded border border-white/30 px-3 text-sm text-white/80 hover:text-white'
       >
         {open ? '\u25BE Hide source' : '\u25B8 View source'}
       </button>

@@ -32,7 +32,8 @@ export default async function ShopPage() {
     <div className='bg-black min-h-screen'>
 
       <Container>
-        <div className='py-16 md:py-24'>
+        <div className='py-12 md:py-16'>
+          <h1 className='sr-only'>Shop</h1>
           <Suspense fallback={null}>
             <ShopClient
               products={allClientProducts.flatMap((c) => c.products)}
@@ -46,7 +47,6 @@ export default async function ShopPage() {
               <CategorySection
                 key={category.id}
                 name={category.name}
-                description={category.description}
                 products={products}
               />
             )

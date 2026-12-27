@@ -1,14 +1,11 @@
 'use client';
-import { motion } from 'framer-motion';
+import Container from './Container';
 import { useEffect, useRef, useState } from 'react';
 import PixelDisplacementGrid from './PixelDisplacementGrid';
 import Link from 'next/link';
 import { BODY, GAP_BLOCKS, GAP_HEADING, HEADING, LABEL, SECTION_Y } from '@/lib/typography';
 
 const PIXEL_SIZE = 40;
-
-/** Below this width the copy runs the panel's full width, whatever the zones say. */
-const NARROW_PANEL_COLS = 12;
 
 interface AppShowcaseSectionProps {
   appName: string;
@@ -21,8 +18,7 @@ interface AppShowcaseSectionProps {
   learnMoreLink: string;
   learnMoreLabel?: string;
   learnMoreIcon?: string;
-  decorativeText?: string[];
-  backgroundColor?: string;
+  textColor?: 'text-white' | 'text-black';
   backgroundColorGrid?: string;
   sectionBackgroundColor?: string;
   backgroundImage?: string;
@@ -41,15 +37,6 @@ interface AppShowcaseSectionProps {
   }>;
 }
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75 },
-  },
-};
-
 const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
   appName,
   appDescription,
@@ -60,6 +47,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
   mediaType,
   learnMoreLink,
   learnMoreLabel = 'Learn more →',
+  textColor = 'text-white',
   learnMoreIcon,
   sectionBackgroundColor = '#F8FAFC',
   backgroundColorGrid = '#007AFF',
@@ -71,10 +59,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   /**
-   * The rows the copy occupies, measured rather than declared. Safe zones are
-   * written in cells for the wide layout, where the copy keeps to the leading
-   * columns; once the panel narrows the copy spans every column and those
-   * bounds stop describing it. Measuring keeps the two in step at any width.
+   * Keep displaced pixels away from the copy as the lines wrap.
    */
   const [copyRows, setCopyRows] = useState<{ top: number; bottom: number } | null>(null);
 
@@ -96,6 +81,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(panel);
+    panel.querySelectorAll('h2, p, a').forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);
 
@@ -134,7 +120,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
   const activeSafeZones = contentSafeZones || defaultContentSafeZones;
 
   // Media Content Component (Left Column)
-  const MediaContent = () => {
+  const renderMedia = () => {
     if (mediaType === 'video') {
       // Video mode: full container video or animated GIF
       return (
@@ -194,25 +180,19 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
   };
 
   const leftContent = (
-    <div className={`relative lg:col-span-7 h-full ${imageLayout === 'landscape' && mediaType === 'image' ? 'min-h-[240px] lg:min-h-[520px]' : 'min-h-[400px] sm:min-h-[500px] md:min-h-screen'}`}>
-      <MediaContent />
+    <div className={`relative lg:col-span-7 h-full ${imageLayout === 'landscape' && mediaType === 'image' ? 'min-h-[240px] lg:min-h-[520px]' : 'min-h-[400px] sm:min-h-[500px] lg:min-h-[520px]'}`}>
+      {renderMedia()}
     </div>
   );
 
   // App Content Component (Right Column)
-  const AppContent = () => (
-    <motion.div
-      initial='hidden'
-      whileInView='visible'
-      viewport={{ once: true }}
-      variants={sectionVariants}
-      className='relative z-40 flex flex-1 flex-col justify-center p-[2.5rem] md:p-12'
-    >
-      <h2 className={`${HEADING} text-white`}>
+  const appContent = (
+    <div className={`relative z-40 flex flex-1 flex-col justify-center p-10 md:p-12 ${textColor}`}>
+      <h2 className={HEADING}>
         {appName}
       </h2>
 
-      <p className={`${GAP_HEADING} ${BODY} text-white opacity-90`}>
+      <p className={`${GAP_HEADING} ${BODY}`}>
         {appDescription}
       </p>
 
@@ -220,7 +200,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
         href={learnMoreLink}
         className={`${GAP_HEADING} inline-flex items-center ${learnMoreIcon
           ? 'w-fit max-w-full gap-2.5 rounded-xl bg-white px-3 py-3 text-base font-medium text-gray-950 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none'
-          : `${LABEL} text-white opacity-90 transition-opacity hover:opacity-100`}`}
+          : `${LABEL} w-fit min-h-11 underline underline-offset-4 hover:decoration-2`}`}
       >
         {learnMoreIcon && (
           <img
@@ -236,13 +216,13 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
         )}
         {learnMoreLabel}
       </Link>
-    </motion.div>
+    </div>
   );
 
   const rightContent = (
     <div
       ref={containerRef}
-      className='app-description-container relative flex flex-col lg:col-span-5 min-h-[400px] sm:min-h-[480px] md:h-[520px]'
+      className='app-description-container relative flex min-h-[400px] flex-col sm:min-h-[480px] md:min-h-[520px] lg:col-span-5'
     >
       {/* Pixel displacement grid */}
       <PixelDisplacementGrid
@@ -251,11 +231,9 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
         displacedPixelColor={backgroundColorGrid}
         pixelSize={PIXEL_SIZE}
         displacements={activeDisplacements}
-        placement={(pixels, grid) => pixels.filter((pixel) => {
+        placement={(pixels) => pixels.filter((pixel) => {
           if (isInSafeZone(pixel, activeSafeZones)) return false;
-          // Wide panels keep the copy in the leading columns, so the declared
-          // zones already describe it and the squares beside it should stay.
-          if (!copyRows || grid.cols > NARROW_PANEL_COLS) return true;
+          if (!copyRows) return true;
           const top = pixel.row * PIXEL_SIZE;
           return top + PIXEL_SIZE <= copyRows.top || top >= copyRows.bottom;
         })}
@@ -264,7 +242,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
       />
 
       {/* App description content */}
-      <AppContent />
+      {appContent}
     </div>
   );
 
@@ -288,20 +266,12 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({
       )}
 
       {/* Content */}
-      <div className={`relative z-10 grid grid-cols-1 items-center ${GAP_BLOCKS} px-4 sm:px-6 lg:grid-cols-12 md:px-12`}>
-        {/* Conditionally render content based on reversed prop */}
-        {reversed ? (
-          <>
-            {rightContent}
-            {leftContent}
-          </>
-        ) : (
-          <>
-            {leftContent}
-            {rightContent}
-          </>
-        )}
-      </div>
+      <Container>
+        <div className={`relative z-10 grid grid-cols-1 items-center ${GAP_BLOCKS} lg:grid-cols-12`}>
+          {reversed ? rightContent : leftContent}
+          {reversed ? leftContent : rightContent}
+        </div>
+      </Container>
     </section>
   );
 };

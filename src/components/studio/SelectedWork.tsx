@@ -112,7 +112,7 @@ function SlideShell({
   inView: boolean;
   children: React.ReactNode;
 }) {
-  const className = 'group block focus-visible:outline-none';
+  const className = 'group block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange';
 
   if (!href) return <div className={className}>{children}</div>;
 
@@ -195,35 +195,28 @@ export default function SelectedWork() {
 
   return (
     <section
-      className='overflow-hidden bg-black py-[5rem] md:py-[7rem] lg:py-[10rem]'
+      className='overflow-hidden bg-black pb-12 md:pb-16'
       aria-labelledby='selected-work-title'
     >
       <Container>
-        <div className='border-t border-white/10 pt-[4rem] lg:pt-[6rem]'>
+        <div className='border-t border-white/10 pt-12 md:pt-16'>
           {/* ---------------------------------------------------------- HEAD */}
           <div className='flex flex-col gap-[2.5rem] md:flex-row md:items-end md:justify-between'>
             <div className='max-w-3xl'>
-              <p className={`mb-5 ${LABEL} text-orange`}>SELECTED WORK</p>
               <h2
                 id='selected-work-title'
                 className={`${HEADING} uppercase text-white`}
               >
                 Client work
               </h2>
-              <p className={`mt-10 ${BODY} text-white/70`}>
-                A few of the projects we’ve worked on with clients.
-              </p>
             </div>
 
             <div className='flex shrink-0 items-center gap-[1.25rem]'>
               <p
-                className={`${LABEL} tabular-nums text-white/40`}
+                className='text-sm tabular-nums text-white/75'
                 aria-live={rotating ? 'off' : 'polite'}
               >
-                <span className='text-white'>
-                  {String(active + 1).padStart(2, '0')}
-                </span>{' '}
-                / {String(projects.length).padStart(2, '0')}
+                {active + 1} of {projects.length}
               </p>
               <div className='flex gap-[0.5rem]'>
                 <button
@@ -255,7 +248,7 @@ export default function SelectedWork() {
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
-            className='mt-14 lg:mt-20'
+            className='mt-6'
           >
             <ul
               ref={track}
