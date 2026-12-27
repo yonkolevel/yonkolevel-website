@@ -25,16 +25,41 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files and Claude Code permissions
+# Local credentials, agent permissions and tool connections
+.env
+.env.*
+!.env.example
 .env*.local
-.claude/settings.local.json
+.claude/
+.claude.json
+CLAUDE.local.md
+.mcp.json
+.cursor/
+*.key
+*.p12
+*.pfx
+*.log
 
 # vercel
 .vercel
 
-# Email exports, delivery evidence and private audience operations
+# Internal documentation, unpublished content and review artifacts
 .email-output
-/docs/marketing/newsletter/
+/docs/
+/ANALYTICS_TRACKING.md
+/OG_IMAGE_GUIDE.md
+/SEO_AND_ANALYTICS_COMPLETE.md
+/SOCIAL_MEDIA_SEO_IMPROVEMENTS.md
+/src/app/newsletter/STYLE_GUIDE.md
+/src/content/blog/midicircuit-sound-pack-guide.mdx
+/public/test-video.mp4
+/public/products/invisible-camera/cover-photo-full-old.jpeg
+
+# Local asset tooling and private source records
+/scripts/app-diagrams/*.mjs
+/scripts/build-pushplay-homepage-assets.mjs
+/scripts/check-pushplay-homepage.mjs
+/public/images/app-diagrams/manifest.json
 
 # typescript
 *.tsbuildinfo

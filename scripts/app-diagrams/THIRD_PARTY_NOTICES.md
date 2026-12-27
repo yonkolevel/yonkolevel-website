@@ -6,7 +6,7 @@
 - Copyright (c) 2026 Enes Ozturk
 - License: MIT — full text in [licenses/dimensional-drawing-MIT.txt](licenses/dimensional-drawing-MIT.txt)
 
-`drawing.mjs` adapts the dimension arrows, extension lines, leaders, monochrome line hierarchy and axonometric projection conventions from `skills/dimensional-drawing/examples/card-sheet.html`. Product-specific geometry, catalog data, compositions and export tooling were created for this collection. The upstream revision used is recorded in `docs/marketing/app-diagrams/source-provenance.json`.
+The diagrams adapt the dimension arrows, extension lines, leaders, monochrome line hierarchy and axonometric projection conventions from `skills/dimensional-drawing/examples/card-sheet.html`. Product-specific geometry and compositions were created for this collection.
 
 ## Departure Mono
 

@@ -1,5 +1,5 @@
 // Email-safe JPEG covers, composed from the existing homepage artwork.
-// Uses the same optional external Playwright setup as app-diagrams/render.mjs:
+// To use an external Playwright installation:
 // PLAYWRIGHT_MODULE=/path/to/playwright node scripts/build-newsletter-assets.mjs
 // Set CHROME_PATH to use an installed Chrome instead of Playwright's Chromium.
 // Set NEWSLETTER_PHOTOS_DIR to the directory containing Ricardo's supplied photos
