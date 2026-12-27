@@ -77,13 +77,13 @@ const trackRecord = [
     label: 'REACH',
     headline: 'Hundreds of thousands of users',
     detail:
-      'Ricardo has helped build and release mobile apps serving hundreds of thousands of users, as part of teams working with national and international audiences.',
+      'Ricardo helped build and launch mobile apps for teams serving local and international audiences.',
   },
   {
     label: 'RELIABILITY',
     headline: '70% fewer critical incidents',
     detail:
-      'In a previous product-team role, Ricardo helped reduce critical incidents by 70% through crash fixes, better monitoring and proactive alerts.',
+      'On a previous team, Ricardo helped cut incidents by fixing crashes, improving monitoring and setting up early alerts.',
   },
   {
     label: 'RANGE',
@@ -100,7 +100,7 @@ const trackRecord = [
     label: 'PUBLIC SPEAKING',
     headline: 'Public speaking on music apps',
     detail:
-      'Ricardo has spoken about building music apps across platforms at various events, most recently at ADC Japan 2026.',
+      'At ADC Japan 2026, Ricardo spoke about building cross-platform apps with React and JavaScript.',
   },
 ] as const;
 
@@ -342,11 +342,10 @@ export default function StudioClient() {
                 What are you working on?
               </h2>
               <p className={`mt-10 ${BODY} text-white/70`}>
-                Maybe you have an idea you want to try, an app or website that’s
-                getting harder to work on, or a feature you’re not sure how to
-                build. We can help. We especially enjoy working with audio, cameras
-                and connected hardware, where figuring out how things work is
-                part of the fun.
+                Maybe you’re testing an idea or trying to fix an app that’s
+                getting harder to maintain. We especially enjoy projects with
+                audio, cameras and connected hardware, where figuring out how
+                things work is part of the fun.
               </p>
             </div>
 
@@ -378,10 +377,11 @@ export default function StudioClient() {
             <div className='max-w-3xl'>
               <p className={`mb-5 ${LABEL} text-orange`}>WHAT WE BRING</p>
               <h2 id='surfaces-title' className={`${SECTION} text-white`}>
-                We have the expertise you need
+                What we build
               </h2>
               <p className={`mt-10 ${BODY} text-white/70`}>
-                Native features, mobile apps and websites.
+                We can build a single feature for your existing app or take
+                a new product from prototype to launch.
               </p>
             </div>
 
@@ -425,9 +425,8 @@ export default function StudioClient() {
                 Some of the work behind the Studio
               </h2>
               <p className={`mt-10 ${BODY} text-black/80`}>
-                Some of this comes from our own products, and some from
-                Ricardo’s work within other product teams. Here are a few
-                examples.
+                These examples include our own apps and Ricardo’s work
+                on other product teams.
               </p>
             </PixelPanel>
 
@@ -536,7 +535,7 @@ export default function StudioClient() {
                   helping them build their own things is a big part of that too.
                 </p>
                 <p>
-                  When we work together, you’ll be working directly with me.
+                  You’ll work directly with me.
                   If a project needs more people, I bring in friends and
                   collaborators I’ve worked with for years, across design and
                   engineering. You’ll know who’s involved and what each of us
@@ -586,10 +585,9 @@ export default function StudioClient() {
                 Tell us what you’re building
               </h2>
               <p className={`mt-10 ${BODY} text-black/80`}>
-                Tell us about your idea, what you’d like to improve or the
-                problem you’re trying to figure out. The email link includes a
-                few questions to get you started. Answer what you can; it doesn’t
-                need to be a complete brief. Ricardo reads every enquiry.
+                Start with a few lines about your idea or the problem you’re
+                trying to solve. The email includes some questions to help.
+                Ricardo reads every enquiry.
               </p>
 
               <div className='mt-10 flex flex-wrap items-center gap-x-[1.25rem] gap-y-[0.75rem]'>
@@ -600,7 +598,7 @@ export default function StudioClient() {
                   onFocus={bump}
                   className={`inline-flex min-h-12 items-center rounded-full bg-black px-7 whitespace-nowrap ${LABEL} tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-originalYellow`}
                 >
-                  Start an email →
+                  Email Ricardo →
                 </a>
 
                 <div

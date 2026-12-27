@@ -59,8 +59,8 @@ export default function NewsletterSignup() {
               Field notes from the Yonko Level lab.
             </h2>
             <p id={emailHelpId} className='text-white/60 text-base md:text-lg leading-8 mt-4'>
-              Occasional updates on our apps, launches, prototypes, and the weird little decisions behind them.
-              Midicircuit, Invisible Camera, and whatever we ship next.
+              Occasional emails about what we’re building, what we’ve shipped
+              and the weird little decisions behind our apps.
             </p>
           </div>
 
@@ -108,7 +108,7 @@ export default function NewsletterSignup() {
 
             <div id={statusMessageId} className='mt-4 min-h-6' aria-live='polite'>
               {state === 'success' && (
-                <p className='text-sm text-green-300'>You’re on the list. Welcome aboard.</p>
+                <p className='text-sm text-green-300'>You’re subscribed.</p>
               )}
               {state === 'error' && (
                 <p className='text-sm text-red-300'>{message}</p>
@@ -116,8 +116,8 @@ export default function NewsletterSignup() {
             </div>
 
             <p className='mt-2 max-w-2xl text-sm leading-7 text-white/40'>
-              We’ll only use your email for Yonko Level notes. No sharing, no surprise campaigns,
-              and you can unsubscribe whenever.
+              We only use your email for this newsletter. We won’t share it.
+              Unsubscribe anytime.
             </p>
           </form>
         </div>

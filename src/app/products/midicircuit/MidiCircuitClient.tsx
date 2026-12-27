@@ -49,7 +49,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Playgrounds'
-        description='A simple and approachable DAW that makes it easy to start creating. Record audio, lay down MIDI in real-time, mix your tracks, and export when you are ready. Comes loaded with sound packs from artists like 7th Wonder.'
+        description='Record audio and MIDI in real time, then mix and export your tracks. Try the included sound packs from artists like 7th Wonder.'
         image='/products/midicircuit/marketing/mc-appstore-playgrounds.jpg'
         imageAlt='Midicircuit song view on iPhone: drop in beats, stack melodies, make it yours'
         backgroundColor='#F9FAFB'
@@ -60,8 +60,8 @@ export default function MidiCircuitClient() {
       />
 
       <ProductContentSection
-        title='Whenever, Wherever'
-        description='Works on iPhone, iPad and Mac. Your projects sync across devices via iCloud. Pick up exactly where you left off.'
+        title='Sync with iCloud'
+        description='Start a song on your iPhone and pick it up on your iPad or Mac. Your projects sync automatically through iCloud.'
         image='/products/midicircuit/marketing/mc-appstore-anywhere.jpg'
         imageAlt='Midicircuit playgrounds on Mac: play freely, anywhere, anytime'
         backgroundColor='#F8FAFC'
@@ -72,7 +72,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Now on Android'
-        description='Midicircuit is on Google Play too, with the same Playgrounds, tracks and mixer. Start an idea on a phone and carry on wherever you make music.'
+        description='Download Midicircuit from Google Play to get the same Playgrounds, tracks and mixer on Android.'
         image='/products/midicircuit/marketing/mc-song.webp'
         imageAlt='Midicircuit song view with drum, melodic and bass tracks on an Android phone'
         backgroundColor='#121212'

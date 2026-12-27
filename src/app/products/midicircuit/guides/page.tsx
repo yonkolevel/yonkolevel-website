@@ -29,7 +29,7 @@ export default function MidicircuitGuidesPage() {
                 </h1>
               </div>
               <div className='prose prose-lg text-gray-700 text-center'>
-                <p className='text-gray-400'>Coming soon.</p>
+                <p className='text-gray-400'>We haven’t published any guides yet. For help with Midicircuit, email team@yonkolevel.com.</p>
               </div>
             </div>
           </Container>

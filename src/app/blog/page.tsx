@@ -46,7 +46,7 @@ export default async function BlogPage() {
     <main className='min-h-screen bg-black py-[5rem] text-white md:py-[7rem] lg:py-[10rem]'>
       <Container>
         <div className='max-w-3xl mx-auto'>
-          <h1 className={`${TITLE} mb-16 text-white`}>BLOG_POSTS</h1>
+          <h1 className={`${TITLE} mb-16 text-white`}>Blog</h1>
 
           <div className='space-y-[2.5rem]'>
             {posts.map((post) => (

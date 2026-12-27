@@ -23,12 +23,12 @@ export default function SuccessBanner({ productName }: SuccessBannerProps) {
         >
           <div>
             <h3 className='font-pixel text-green-400 text-lg mb-1'>
-              Thank you for your purchase!
+              Order confirmed
             </h3>
             <p className='text-white/60 text-sm'>
               {productName
-                ? `Your order for ${productName} has been confirmed. Check your email for details.`
-                : 'Your order has been confirmed. Check your email for details.'}
+                ? `Check your email for details about your order of ${productName}.`
+                : 'Check your email for order details.'}
             </p>
           </div>
           <button
