@@ -1,7 +1,24 @@
 # Keep local credentials and newsletter review/send receipts out of CLI deployments.
 .env*
 .email-output/
-docs/marketing/newsletter/
+docs/
+*.log
+*.key
+*.pem
+*.p12
+*.pfx
+.claude.json
+.mcp.json
+CLAUDE.local.md
+/*.md
+src/app/newsletter/STYLE_GUIDE.md
+src/content/blog/midicircuit-sound-pack-guide.mdx
+public/test-video.mp4
+public/products/invisible-camera/cover-photo-full-old.jpeg
+public/images/app-diagrams/manifest.json
+scripts/app-diagrams/*.mjs
+scripts/build-pushplay-homepage-assets.mjs
+scripts/check-pushplay-homepage.mjs
 .claude/
 .cursor/
 *.tsbuildinfo

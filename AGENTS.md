@@ -1,5 +1,12 @@
 # Repository Guidelines
 
+## Public repository — mandatory safety rules
+
+- Never introduce, stage, commit, push or publish sensitive data or private content, even temporarily. This includes credentials, customer data, private drafts, local paths, internal tool settings, permission lists, logs, screenshots and generated artifacts. `public/` is served directly; hidden routes and unlisted posts are not private.
+- Use placeholders and environment variable names only. Never paste secrets into commands, tool permissions, logs, issues or PRs. Do not access internal tools or change permissions without explicit authorization for that task.
+- Keep private materials outside the repository. Stage explicit paths only. Before committing or publishing, check staged filenames, additions, deletions, binary metadata and generated files locally without printing sensitive values. Never force-add ignored files.
+- If exposure is suspected, stop publication, notify the owner without quoting the content, and arrange credential revocation or rotation. Deleting a file does not erase Git history. Ask before publishing anything of uncertain status.
+
 ## Project Structure & Module Organization
 
 Next.js App Router site using React 19, TypeScript, Tailwind CSS, DaisyUI, and MDX.
@@ -33,7 +40,7 @@ Use Node `22.x`, as declared in `package.json`.
 - `npm run email:build` exports minified HTML for all email templates to `.email-output/`.
 - `npm run email:export` exports pretty-printed HTML for all email templates to `.email-output/`.
 - `npm run newsletter:test -- --dry-run` validates the current issue with embedded images, without sending.
-- `npm run newsletter:test -- --to ricardo@yonkolevel.com` sends one explicitly authorised test through the existing `/api/newsletter/send-test` endpoint. Use this command instead of ad hoc Resend scripts. It embeds local newsletter images, supplies a PNG logo fallback and plain text, and prints a retry-safe request key. Check delivery with `npm run newsletter:test -- --status EMAIL_ID`.
+- `npm run newsletter:test -- --to <approved-address>` sends one explicitly authorised test through the existing `/api/newsletter/send-test` endpoint. Use this command instead of ad hoc Resend scripts. It embeds local newsletter images, supplies a PNG logo fallback and plain text, and prints a retry-safe request key. Check delivery with `npm run newsletter:test -- --status EMAIL_ID`.
 - `npm run newsletter:check` runs non-sending newsletter/API checks against the local Next server. Set `PLAYWRIGHT_MODULE` and optionally `CHROME_PATH` for browser dark-mode checks.
 - `npm run newsletter:broadcast -- --render` exports the exact broadcast using the official Resend CLI; `--dry-run` also checks sender, audience and public assets. Preflight, `--prepare` and `--send BROADCAST_ID --expect-subscribers N` require explicit `--name` and `--subject`. Send only with explicit authorisation and use `--status BROADCAST_ID` afterwards. Never change the issue name or create a replacement after an uncertain provider response.
 - `npm run newsletter:broadcast:check` checks broadcast rendering and action guards without creating drafts or sending emails.

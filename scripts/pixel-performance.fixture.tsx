@@ -1,4 +1,4 @@
-// Local-only browser fixture. See docs/pixel-displacement.md; do not ship as a route.
+// Local-only browser fixture. Do not ship as a route.
 'use client';
 
 import PixelDisplacementGrid from '@/components/PixelDisplacementGrid';
