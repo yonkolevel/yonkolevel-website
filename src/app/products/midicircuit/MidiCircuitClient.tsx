@@ -24,7 +24,7 @@ export default function MidiCircuitClient() {
         product='midicircuit'
         name='Midicircuit'
         tagline='Learn, Create, Share'
-        description='Learn to make beats, record songs and share them with friends. No experience needed. Circuits are coming soon.'
+        description='A simple and approachable DAW in your pocket. Create beats, share songs with friends, and learn music. No experience needed. Circuits coming soon.'
         platforms='iPhone · iPad · Mac · Android'
         icon='/products/midicircuit/app-icon.png'
         color='#FF5C24'
@@ -84,7 +84,7 @@ export default function MidiCircuitClient() {
 
       <ProductContentSection
         title='Apple Entrepreneur Camp Alumni'
-        description={`Apple selected us for the camp, where we worked with mentors on Midicircuit.`}
+        description={`We are honoured to have been selected as a mentee company at the Apple Entrepreneur Camp. We've learned so much from the best minds in tech, and are ready to take our app to the next level.`}
         image='/products/midicircuit/press/photo-team-1.jpg'
         imageAlt='Ricardo and Delcio at Apple Entrepreneur Camp'
         imageClassName='rounded-lg'

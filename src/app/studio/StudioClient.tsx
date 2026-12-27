@@ -28,21 +28,21 @@ const expertise = [
     title: 'CREATE',
     promise: 'Build something new',
     description:
-      'We work out what to build first, whether that’s a prototype, a new feature or a complete app or website.',
+      'We help turn an idea into an app, website, prototype or major feature. Together, we figure out what to build first and choose an architecture that fits the product.',
   },
   {
     Mark: StrengthenMark,
     title: 'STRENGTHEN',
     promise: 'Improve what’s already there',
     description:
-      'We fix slow screens and crashes, improve monitoring and make it easier for your team to test and release changes.',
+      'We make existing apps and websites faster, more reliable and easier to work on. That might mean fixing bugs, improving analytics and monitoring, making testing and releases simpler, or untangling code that’s become difficult to maintain.',
   },
   {
     Mark: ConnectMark,
     title: 'CONNECT',
     promise: 'Bring devices and services together',
     description:
-      'We connect apps to cameras, audio equipment and MIDI instruments. We also integrate payments, location services and health data.',
+      'We work with audio, MIDI, cameras, connected hardware, payments, location and health data. From connecting a musical instrument to handling a payment, we build the integrations behind those experiences.',
   },
 ] as const;
 
@@ -100,7 +100,7 @@ const trackRecord = [
     label: 'PUBLIC SPEAKING',
     headline: 'Public speaking on music apps',
     detail:
-      'At ADC Japan 2026, Ricardo spoke about building music apps across platforms.',
+      'At ADC Japan 2026, Ricardo spoke about building cross-platform apps with React and JavaScript.',
   },
 ] as const;
 
@@ -474,9 +474,10 @@ export default function StudioClient() {
                 How we can work together
               </h2>
               <p className='mt-10 text-lg leading-9 text-white md:text-xl'>
-                We can review your mobile app, build a specific feature or
-                join your team part-time. The right fit depends on what you
-                want to change and who’s already working on it.
+                We start by understanding what you want to build or improve,
+                whether it’s an app or a website. From there, we can agree on a
+                focused build, assess an existing mobile app through a health
+                sprint, or work with your team on an ongoing basis.
               </p>
             </PixelPanel>
 

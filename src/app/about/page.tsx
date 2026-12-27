@@ -59,10 +59,14 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 <h1 className={`${SUBHEAD} text-black`}>Designers</h1>
 
                 <p className='text-black'>
-                  Where should the shutter button sit when you’re taking a
-                  photo with one hand? How do you fit a mixing desk on a phone?
-                  These are the kinds of questions we work through when we
-                  design our apps.
+                  Historically, the main area of design was regarded as only
+                  architecture, which was understood as the major art. The
+                  design of clothing, furniture, and other common artefacts was
+                  left mostly to tradition or artisans specializing in
+                  hand-making them With the increasing complexity in industrial
+                  design of today&apos;s society, and due to the need for mass
+                  production where more time is usually associated with more
+                  cost, the production methods became more.
                 </p>
               </div>
               <div className='col-span-2 md:col-span-1 flex self-center justify-center'>
@@ -90,10 +94,14 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 <h1 className={`${SUBHEAD} text-black`}>Developers</h1>
 
                 <p className='text-black'>
-                  We build apps and websites for ourselves and for other teams.
-                  We especially enjoy getting software to work with hardware,
-                  whether that’s the camera in your pocket or a MIDI controller
-                  on your desk.
+                  A developer is a key individual behind all software
+                  applications. Generally, developers are well versed in at
+                  least one programming language and proficient in the art of
+                  structuring and developing software code for software or a
+                  program. Depending on the job role and type of software
+                  developed, a developer may be classified as a software
+                  developer, application developer, mobile developer, Web
+                  developer, etc.
                 </p>
               </div>
             </div>
@@ -112,9 +120,15 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 <h1 className={`${SUBHEAD} text-black`}>Nakama</h1>
 
                 <p className='text-black'>
-                  You’ll work directly with Ricardo. When a project needs
-                  more hands, he brings in designers and engineers he’s worked
-                  with for years. You’ll know who’s doing what.
+                  Building a professional and friendly environment is very
+                  important to develop a good project as a team. Communication,
+                  trust and respect between both parties are essential for the
+                  success of a project. As friends, we want to work closely with
+                  your team so we can better comprehend your needs and vision,
+                  enabling us to keep you updated on project progress and
+                  receive your feedback. We aim to make everyone feel included
+                  by sharing knowledge and opinions. We believe these impact the
+                  success of the final product.
                 </p>
               </div>
               <div className='col-span-2 md:col-span-1 flex self-center justify-center'>
@@ -142,9 +156,14 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 <h1 className={`${SUBHEAD} text-black`}>Sprint</h1>
 
                 <p className='text-black'>
-                  A sprint gives us time to test one idea before committing
-                  to a full build. We agree on a question, try out a solution
-                  and use what we learn to decide what to do next.
+                  We use Sprints to quickly assess the possibility of success of
+                  a product to minimize risks. It is like seeing the future
+                  before we invest too much time and money in product
+                  development. This tool helps define goals and validate
+                  assumptions when testing the product at the end of a Sprint.
+                  Each project requires a different approach, this tool is
+                  versatile and can be adapted to better fit the needs of your
+                  product/project.
                 </p>
               </div>
             </div>
@@ -165,9 +184,14 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 <h1 className={`${SUBHEAD} text-black`}>Project Management</h1>
 
                 <p className='text-black'>
-                  We agree on what to build first and keep you up to date as
-                  the work takes shape. If your priorities change, we decide
-                  together what can wait.
+                  The brand visuals are based on these values, professional,
+                  trustworthy, modern and clean. They seemed appropriated for
+                  the field of operation, and also important for the customers.
+                  I opted for a minimalistic approach reducing the visual
+                  content to what is important. Another element that guided my
+                  decisions was the logotype it wasn't created by me and there
+                  was no briefing soo I imagined which kind of brand will fit
+                  that logo.
                 </p>
               </div>
             </div>
@@ -182,7 +206,8 @@ const AboutUsPage: React.FunctionComponent<IAboutUsPageProps> = (props) => {
                 Let’s work together!
               </h1>
               <p>
-                Tell us what you’re building and where you could use a hand.
+                We will help you make your product a reality. Working closely,
+                we will certainly achieve the best results.
               </p>
             </div>
 

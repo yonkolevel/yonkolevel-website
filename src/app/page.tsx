@@ -29,7 +29,7 @@ const Home = () => {
       />
       <AppShowcaseSection
         appName='INVISIBLE CAMERA'
-        appDescription='Preview film looks in your iPhone’s viewfinder and take photos without Deep Fusion or Smart HDR.'
+        appDescription='Tired of over-processed iPhone photos? Invisible Camera bypasses Deep Fusion and Smart HDR. See your shot in real-time. What you see is what you get.'
         appScreenshot='/products/invisible-camera/marketing/ic-viewfinder.webp'
         mediaType='image'
         learnMoreLink='/products/invisible-camera'
@@ -63,7 +63,7 @@ const Home = () => {
 
       <AppShowcaseSection
         appName='MIDICIRCUIT'
-        appDescription='Record audio and MIDI, mix your tracks and share songs with friends. Available on iPhone, iPad, Mac and Android.'
+        appDescription='A simple and approachable DAW that makes it easy to start creating music. Record audio, lay down MIDI, mix your tracks, and share with friends. Available on iPhone, iPad, Mac and Android.'
         appScreenshot='/products/midicircuit/marketing/mc-song.webp'
         mediaType='image'
         learnMoreLink='/products/midicircuit'
@@ -87,7 +87,7 @@ const Home = () => {
 
       <AppShowcaseSection
         appName='PUSH PLAY'
-        appDescription='Learn to DJ with your favourite songs on iPad, iPhone or Mac. Mix on screen or connect an Ableton Push 2, Move or another MIDI controller. Beta places are limited.'
+        appDescription='A beginner-friendly DJ app for mixing your favourite songs on iPad, iPhone or Mac. Connect Ableton Push 2 or Move, or bring your own MIDI controller to get hands on. Beta places are limited.'
         appScreenshot='/products/pushplay/marketing/pp-mac-iphone-ipad.webp'
         appScreenshotAlt='Push Play on Mac, iPhone and iPad, showing loaded songs with orange and blue waveforms, EQ controls and crossfaders.'
         imageLayout='landscape'
@@ -129,9 +129,10 @@ const Home = () => {
 
             <div className='max-w-2xl lg:pt-10'>
               <p className={`${BODY} text-white/70`}>
-                We work with founders, product teams and brands on new
-                projects and existing products. We especially enjoy working
-                with audio, cameras and connected hardware.
+                We work with founders, product teams and brands to build apps
+                and websites, or improve the ones they already have. We
+                especially enjoy working with audio, cameras and connected
+                hardware.
               </p>
               <p className={`mt-5 ${LABEL} text-white/50`}>
                 One partnership at a time, working directly with Ricardo.

@@ -22,7 +22,7 @@ export default function InvisibleCameraClient() {
         product='invisible-camera'
         name='Invisible Camera'
         tagline='For Moments, Not Menus'
-        description="Take film-like photos on your iPhone without Apple’s Deep Fusion or Smart HDR processing."
+        description="Bypass Apple's Deep Fusion and Smart HDR for authentic, film-like photos. See exactly what you'll capture in real-time. No surprises, no post-processing. What you see is what you get."
         platforms='iPhone'
         icon='/products/invisible-camera/app-icon.png'
         color='#F3B23F'
@@ -34,8 +34,8 @@ export default function InvisibleCameraClient() {
       />
 
       <ProductContentSection
-        title='Preview film looks'
-        description='Choose a filter inspired by classic film stocks. See how it changes the colours and contrast in your viewfinder before you take the shot.'
+        title='Capture Life Instantly'
+        description='Real-time preview with curated film looks inspired by classic film stocks. Apply filters before you shoot and get predictable results: same shot, same result, every time.'
         image='/products/invisible-camera/marketing/ic-mockup-2.webp'
         imageAlt='Invisible Camera viewfinder with the AMY film look, framing a studio session'
         backgroundColor='#F8FAFC'
@@ -45,8 +45,8 @@ export default function InvisibleCameraClient() {
       />
 
       <ProductContentSection
-        title='Photo privacy'
-        description='Your photos stay on your device. You don’t need an account. We collect anonymous usage analytics to improve the app.'
+        title='Privacy First Design'
+        description='Your photos never leave your device. No accounts, no cloud uploads. We collect anonymous usage analytics to improve the app. Nothing more.'
         image='/products/invisible-camera/marketing/ic-blue-frame.webp'
         imageAlt='Invisible Camera on iPhone with the viewfinder open'
         backgroundColor='#F9FAFB'
