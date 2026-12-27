@@ -12,8 +12,8 @@ const sizes = [
 ];
 
 const wallpapers = [
-  { name: 'My First Beat', folder: 'my-first-beat', prefix: 'Midicircuit' },
-  { name: 'Magic Hand', folder: 'magic-hand', prefix: 'Midicircuit_MagicHand' },
+  { name: 'My First Beat', folder: 'my-first-beat', prefix: 'Midicircuit', coverAlt: 'My First Beat wallpaper on a desktop display' },
+  { name: 'Magic Hand', folder: 'magic-hand', prefix: 'Midicircuit_MagicHand', coverAlt: 'Magic Hand wallpaper on a desktop display' },
 ];
 
 export default function WallpaperSection() {
@@ -26,12 +26,12 @@ export default function WallpaperSection() {
         </p>
       </div>
       <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
-        {wallpapers.map(({ name, folder, prefix }) => (
+        {wallpapers.map(({ name, folder, prefix, coverAlt }) => (
           <article key={folder} className='overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]'>
             <div className='relative aspect-video overflow-hidden bg-white/5'>
               <Image
-                src={`/shop/wallpapers/${folder}/${prefix}_1920x1080_Full-HD.png`}
-                alt={`${name} Circuits cover art by Délcio Baptista`}
+                src={`/shop/wallpapers/${folder}/display-cover.jpg`}
+                alt={coverAlt}
                 fill
                 sizes='(max-width: 1024px) 100vw, 50vw'
                 className='object-cover'
