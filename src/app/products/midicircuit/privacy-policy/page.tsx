@@ -112,8 +112,8 @@ export default function MidicircuitPrivacyPolicyPage() {
             <h2>Notifications</h2>
             <p>
               If you allow notifications, Firebase Cloud Messaging uses a device
-              token to deliver them. You can turn notifications off in your
-              device settings.
+              token to deliver them. You can turn notifications off in the app
+              or in your device settings.
             </p>
 
             <h2>When you contact us</h2>
