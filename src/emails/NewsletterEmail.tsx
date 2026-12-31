@@ -14,6 +14,7 @@ import {
   Text,
 } from '@react-email/components';
 import * as React from 'react';
+import { splitEditorialLinks } from '@/lib/newsletter/editorial-links';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -29,6 +30,7 @@ interface S1Feature {
   copy: string;
   ctaText: string;
   ctaUrl: string;
+  secondaryCta?: { text: string; url: string };
 }
 
 interface S1Changelog {
@@ -93,6 +95,7 @@ export interface NewsletterEmailProps {
   issueNumber: string;
   issueDate: string;
   editorialNote?: string;
+  closingNote?: string;
   editorialAuthor?: { name: string; url: string };
   biggestNews: S1;
   appUpdates?: S1Feature[];
@@ -266,6 +269,11 @@ function S1FeatureBlock({ t, data, isLead = true }: { t: Tokens; data: S1Feature
               </div>
             )}
             <CtaOrange href={data.ctaUrl}>{data.ctaText}</CtaOrange>
+            {data.secondaryCta && (
+              <div style={{ marginTop: '12px' }}>
+                <CtaNeutral t={t} href={data.secondaryCta.url}>{data.secondaryCta.text}</CtaNeutral>
+              </div>
+            )}
           </div>
         </div>
       </Section>
@@ -353,6 +361,7 @@ export default function NewsletterEmail({
   issueNumber,
   issueDate,
   editorialNote,
+  closingNote,
   editorialAuthor,
   biggestNews,
   appUpdates,
@@ -419,7 +428,9 @@ export default function NewsletterEmail({
                     )}
                     {editorialNote.split('\n\n').map((paragraph, index) => (
                       <Text key={index} className="yl-ts" style={{ fontFamily: font.body, fontSize: '13px', fontStyle: 'italic', color: t.textSecondary, lineHeight: '1.6', margin: index === 0 ? 0 : '16px 0 0' }}>
-                        {paragraph}
+                        {splitEditorialLinks(paragraph).map((segment, partIndex) => segment.href
+                          ? <Link key={partIndex} href={segment.href} style={{ color: t.orange, textDecoration: 'underline' }}>{segment.text}</Link>
+                          : segment.text)}
                       </Text>
                     ))}
                   </>
@@ -591,6 +602,18 @@ export default function NewsletterEmail({
               </Section>
             </React.Fragment>
           ))}
+
+          {closingNote && (
+            <Section className="yl-s" style={{ background: t.surface }}>
+              <div style={innerWrapper}>
+                <div style={{ padding: '32px 24px' }}>
+                  <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '14px', color: t.textSecondary, lineHeight: '1.6', margin: 0 }}>
+                    {closingNote}
+                  </Text>
+                </div>
+              </div>
+            </Section>
+          )}
 
           {/* ── Footer ── */}
           <Section className="yl-footer" style={{ background: t.surface2 }}>

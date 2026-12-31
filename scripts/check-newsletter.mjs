@@ -25,19 +25,21 @@ async function preview(body) {
   return (await response.json()).html;
 }
 
-function assertPersonalIntro(html) {
+function assertCurrentDraft(html) {
   assert.match(html, /<a[^>]+href="https:\/\/x\.com\/its_txbrown"[^>]*>Ricardo<\/a>/);
-  assert.match(html, /<p\b[^>]*>It’s been a long time[^<]+<\/p>/);
-  assert.ok(html.includes('Life happened, but so did a lot of building.'));
-  assert.ok(html.includes('Learn, Practise and Share'));
-  assert.ok(html.includes('The Android beta has been available since summer'));
-  assert.doesNotMatch(html, /A few things from us:/);
-}
-
-function assertPushPlayPhotos(html) {
-  assert.match(html, /Push Play in action/);
-  assert.match(html, /<img[^>]+src="[^"]+\/push-play-in-action\.jpg"/);
-  assert.match(html, /<img[^>]+src="[^"]+\/push-play\.jpg"/, 'Keep the landing-page cover');
+  for (const text of ['#002', 'December 2026', 'Midicircuit', 'Push Play', 'Invisible Camera', 'Happy New Year', 'Circuits legacy wallpapers', 'Push Play 0.2.1 is in beta', 'simpler Unlimited upgrade', 'Coffee shops I visited in Vietnam', 'There is a lot more we will be showing you in 2027, so keep tuned. Happy New Year!']) {
+    assert.ok(html.includes(text), `Missing ${text} in the current draft`);
+  }
+  assert.match(html, /href="https:\/\/yonkolevel\.com\/shop#wallpapers"[^>]*>our website<\/a>/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/delciobaptista\/"[^>]*>Délcio<\/a>/);
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/gb\/app\/midicircuit\/id1558844679"[^>]*>Midicircuit 2\.3\.0<\/a>/);
+  for (const url of ['https://play.google.com/store/apps/details?id=com.yonkolevel.midicircuit', 'https://apps.apple.com/gb/app/invisible-camera/id6477348664', 'https://testflight.apple.com/join/UruJbq28']) {
+    assert.ok(html.includes(url), `Missing direct app link ${url}`);
+  }
+  assert.ok(html.includes('https://yonkolevel.com/blog/vietnam-coffee-shops'), 'Missing coffee blog link');
+  for (const image of ['midicircuit-circuits.jpg', 'invisible-camera.jpg', 'circuits-wallpapers.jpg', 'push-play-promo.jpg', 'vietnam-coffee.jpg']) {
+    assert.ok(html.includes(image), `Missing ${image} in the current draft`);
+  }
 }
 
 async function assertEmailImages(html) {
@@ -97,7 +99,7 @@ const testPreview = await dryRunTest();
 assert.equal(testPreview.response.status, 200);
 assert.equal(testPreview.result.dryRun, true);
 assert.equal(testPreview.result.id, undefined, 'A dry run must never return a sent email ID');
-assert.equal(testPreview.result.inlineImages, 9, 'All draft images, including the PNG logo fallback, must be embedded');
+assert.equal(testPreview.result.inlineImages, 6, 'The PNG logo fallback and five issue images must be embedded');
 assert.deepEqual(testPreview.result.assetWarnings, []);
 assert.ok(testPreview.result.imageBytes < 500 * 1024);
 assert.ok(testPreview.result.htmlBytes < 102 * 1024);
@@ -125,12 +127,15 @@ for (const theme of ['light', 'dark']) {
       ...minimal,
       appUpdates: [{ ...feature, appTag: 'Second app', headline: 'Second story', ctaUrl: 'https://yonkolevel.com/second' }],
       shopPicks: [{ title: 'Shop item', note: 'Still available.', url: 'https://yonkolevel.com/shop' }],
+      culturalPicks: [{ title: 'Team pick', note: 'Something we enjoyed.', url: 'https://yonkolevel.com' }],
     },
   });
   assert.match(html, /Second story/, 'App updates must appear in the email');
   assert.match(html, /href="https:\/\/yonkolevel.com\/second"/);
   assert.match(html, /From the shop/);
   assert.match(html, /Shop item/);
+  assert.match(html, /What We(?:&#x27;|&#39;|')re Into/);
+  assert.match(html, /Team pick/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, 'Only the lead story should be h1');
   assert.match(html, /<h2\b[^>]*>Second story<\/h2>/);
 
@@ -139,44 +144,20 @@ for (const theme of ['light', 'dark']) {
   assert.doesNotMatch(legacy, /App updates|From the shop|Second story|Push Play in action|push-play-in-action\.jpg/);
 
   const draft = await preview({ theme });
-  drafts[theme] = draft;
-  assertPersonalIntro(draft);
+  const coverFeature = { ...feature, imageUrl: 'https://yonkolevel.com/images/newsletter/issue-001/push-play.jpg' };
+  drafts[theme] = await preview({ theme, props: { ...minimal, biggestNews: coverFeature, appUpdates: [coverFeature, { ...coverFeature, appTag: 'Another app' }] } });
+  assertCurrentDraft(draft);
+  assert.match(draft, /<table\b(?=[^>]*class="yl-s")[^>]*>(?:(?!<\/table>)[\s\S])*?There is a lot more we will be showing you in 2027/, 'Closing note must use the dark-mode surface class');
   assert.ok(draft.includes('Manhattan Building, Bow Quarter, 60 Fairfield Road, London, England, E3 2UJ'));
-  assertPushPlayPhotos(draft);
   await assertEmailImages(draft);
-  for (const text of ['Midicircuit', 'Push Play', 'Invisible Camera', 'ADC Japan 2026', 'Midicircuit pins']) {
-    assert.ok(draft.includes(text), `Missing ${text} in ${theme} draft`);
-  }
-  assert.match(draft, /What We(?:&#x27;|&#39;|')re Into/);
-  assert.match(draft, /EP-136 K\.O\. Sidekick/);
-  assert.match(draft, /Batch Baby/);
-  assert.match(draft, /My new favourite local coffee shop\./);
-  assert.match(draft, /href="https:\/\/www\.batchbaby\.co\.uk\/"/);
-  assert.match(draft, /<img[^>]+src="[^"]+\/batch-baby\.jpg"/);
-  assert.match(draft, /href="https:\/\/teenage\.engineering\/products\/ep-136"/);
-  assert.match(draft, /<img[^>]+src="[^"]+\/ep-136-sidekick\.jpg"/);
-  assert.doesNotMatch(draft, /The Session|What Makes a Great Sample Pack|Music as Markdown/);
   assert.ok(Buffer.byteLength(draft) < 102 * 1024, 'Email must remain below the clipping threshold before provider processing');
 }
 
 const response = await fetch(`${origin}/newsletter/preview`);
 assert.equal(response.status, 200);
 const web = await response.text();
-assertPersonalIntro(web);
+assertCurrentDraft(web);
 assert.ok(web.includes('Manhattan Building, Bow Quarter, 60 Fairfield Road, London, England, E3 2UJ'));
-assertPushPlayPhotos(web);
-for (const text of ['Push Play', 'Invisible Camera', 'ADC Japan 2026', 'From the shop', 'Midicircuit pins']) {
-  assert.ok(web.includes(text), `Missing ${text} in the web draft`);
-}
-assert.match(web, /What We(?:&#x27;|&#39;|')re Into/);
-assert.match(web, /EP-136 K\.O\. Sidekick/);
-assert.match(web, /Batch Baby/);
-assert.match(web, /My new favourite local coffee shop\./);
-assert.match(web, /href="https:\/\/www\.batchbaby\.co\.uk\/"/);
-assert.match(web, /<img[^>]+src="[^"]+\/batch-baby\.jpg"/);
-assert.match(web, /href="https:\/\/teenage\.engineering\/products\/ep-136"/);
-assert.match(web, /<img[^>]+src="[^"]+\/ep-136-sidekick\.jpg"/);
-assert.doesNotMatch(web, /The Session|What Makes a Great Sample Pack|Music as Markdown/);
 assert.equal((web.match(/<h1\b/g) ?? []).length, 1);
 if (process.env.PLAYWRIGHT_MODULE) {
   const require = createRequire(import.meta.url);
