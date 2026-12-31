@@ -604,7 +604,7 @@ export default function NewsletterEmail({
           ))}
 
           {closingNote && (
-            <Section className="yl-bg" style={{ background: t.surface }}>
+            <Section className="yl-s" style={{ background: t.surface }}>
               <div style={innerWrapper}>
                 <div style={{ padding: '32px 24px' }}>
                   <Text className="yl-ts" style={{ fontFamily: font.body, fontSize: '14px', color: t.textSecondary, lineHeight: '1.6', margin: 0 }}>

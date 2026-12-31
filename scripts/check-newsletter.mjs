@@ -147,6 +147,7 @@ for (const theme of ['light', 'dark']) {
   const coverFeature = { ...feature, imageUrl: 'https://yonkolevel.com/images/newsletter/issue-001/push-play.jpg' };
   drafts[theme] = await preview({ theme, props: { ...minimal, biggestNews: coverFeature, appUpdates: [coverFeature, { ...coverFeature, appTag: 'Another app' }] } });
   assertCurrentDraft(draft);
+  assert.match(draft, /<table\b(?=[^>]*class="yl-s")[^>]*>(?:(?!<\/table>)[\s\S])*?There is a lot more we will be showing you in 2027/, 'Closing note must use the dark-mode surface class');
   assert.ok(draft.includes('Manhattan Building, Bow Quarter, 60 Fairfield Road, London, England, E3 2UJ'));
   await assertEmailImages(draft);
   assert.ok(Buffer.byteLength(draft) < 102 * 1024, 'Email must remain below the clipping threshold before provider processing');
