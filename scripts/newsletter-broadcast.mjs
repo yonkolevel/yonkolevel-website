@@ -15,6 +15,7 @@ const { values } = parseArgs({ options: {
   send: { type: 'string' },
   status: { type: 'string' },
   'expect-subscribers': { type: 'string' },
+  'issue-ready': { type: 'boolean' },
   name: { type: 'string' },
   subject: { type: 'string' },
   help: { type: 'boolean' },
@@ -28,6 +29,7 @@ if (values.help) {
   --send ID --expect-subscribers N
                            Recheck the exact draft and current audience, then send once
   --status ID              Inspect an existing broadcast
+  --issue-ready            Explicitly approve use of archived Issue #002
   --name NAME              Stable unique issue name; required for preflight, draft and send
   --subject SUBJECT        Subject for this issue; required for preflight, draft and send
 
@@ -103,6 +105,10 @@ async function main() {
   assert.equal(rendered.dryRun, true, 'Expected a non-sending CLI render');
   const html = rendered.request.html;
   assert.equal(typeof html, 'string');
+  if (mode !== 'render') {
+    assert.ok(!html.includes('[[TODO:'), 'The newsletter has unfinished [[TODO: ...]] placeholders; complete them before broadcast preflight, preparation or sending');
+    assert.ok(!html.includes('#002') || values['issue-ready'], 'Issue #002 is archived; broadcast preflight, preparation and sending require --issue-ready');
+  }
   assert.ok(html.includes('{{{RESEND_UNSUBSCRIBE_URL}}}'), 'Missing per-recipient unsubscribe URL');
   assert.ok(!html.includes('https://yonkolevel.com/preferences'), 'Broken preferences link must not be sent');
   assert.ok(html.includes('Manhattan Building, Bow Quarter, 60 Fairfield Road, London, England, E3 2UJ'), 'Missing mailing address');

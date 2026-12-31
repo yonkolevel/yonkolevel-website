@@ -1,9 +1,9 @@
 import { type NewsletterEmailProps, type Theme } from '@/emails/NewsletterEmail';
 
-import { issue001 } from './issues/001';
+import { issue002 } from './issues/002';
 
-// Keep the last sent issue as the preview until a new issue is drafted.
-export const sampleNewsletterData = issue001;
+// The previous sent issue remains archived in issues/001.ts.
+export const sampleNewsletterData = issue002;
 
 export interface NewsletterRenderInput {
   props: NewsletterEmailProps;
@@ -24,7 +24,8 @@ const simple = (value: unknown, required: string[], optional: string[] = []) => 
 const app = (value: unknown) => simple(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl']);
 const feature = (value: unknown) => isRecord(value) && value.variant === 'feature'
   && strings(value, ['appTag', 'headline', 'copy', 'ctaText', 'ctaUrl'], ['imageUrl', 'imageAlt'])
-  && optionalObject(value.supportingImage, image => simple(image, ['url', 'alt', 'caption']));
+  && optionalObject(value.supportingImage, image => simple(image, ['url', 'alt', 'caption']))
+  && optionalObject(value.secondaryCta, cta => simple(cta, ['text', 'url']));
 const story = (value: unknown) => {
   if (!isRecord(value)) return false;
   if (value.variant === 'feature') return feature(value);
@@ -34,7 +35,7 @@ const story = (value: unknown) => {
 const pick = (value: unknown) => simple(value, ['title', 'url', 'note'], ['thumbnailUrl', 'imageUrl', 'imageAlt']);
 
 export function isNewsletterProps(value: unknown): value is NewsletterEmailProps {
-  if (!isRecord(value) || !strings(value, ['issueNumber', 'issueDate', 'unsubscribeUrl'], ['logoUrl', 'editorialNote', 'preferencesUrl', 'mailingAddress'])) return false;
+  if (!isRecord(value) || !strings(value, ['issueNumber', 'issueDate', 'unsubscribeUrl'], ['logoUrl', 'editorialNote', 'closingNote', 'preferencesUrl', 'mailingAddress'])) return false;
   return (value.theme === undefined || value.theme === 'light' || value.theme === 'dark')
     && story(value.biggestNews)
     && list(value.culturalPicks, pick)

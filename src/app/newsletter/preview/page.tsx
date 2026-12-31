@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { sampleNewsletterData as newsletterSampleData } from '@/lib/newsletter/render';
+import { splitEditorialLinks } from '@/lib/newsletter/editorial-links';
 import { BODY, BODY_SM, HEADING, LABEL, LEAD, SUBHEAD, TITLE } from '@/lib/typography';
 
 const tk = {
@@ -72,7 +73,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-type S1Feature   = { variant: 'feature';   appTag: string; headline: string; imageUrl?: string; imageAlt?: string; supportingImage?: { url: string; alt: string; caption: string }; copy: string; ctaText: string; ctaUrl: string };
+type S1Feature   = { variant: 'feature';   appTag: string; headline: string; imageUrl?: string; imageAlt?: string; supportingImage?: { url: string; alt: string; caption: string }; copy: string; ctaText: string; ctaUrl: string; secondaryCta?: { text: string; url: string } };
 type S1Changelog = { variant: 'changelog'; versionTag: string; headline: string; items: string[]; ctaText: string; ctaUrl: string };
 type S1MultiApp  = { variant: 'multi-app'; primary: { appTag: string; headline: string; copy: string; ctaText: string; ctaUrl: string }; secondary: { appTag: string; headline: string; copy: string; ctaText: string; ctaUrl: string } };
 
@@ -103,6 +104,7 @@ function S1Feature({ data, isLead = true }: { data: S1Feature; isLead?: boolean 
         )}
         <div style={{ marginTop: '24px' }}>
           <CtaOrange href={data.ctaUrl}>{data.ctaText}</CtaOrange>
+          {data.secondaryCta && <div style={{ marginTop: '12px' }}><CtaNeutral href={data.secondaryCta.url}>{data.secondaryCta.text}</CtaNeutral></div>}
         </div>
       </Sec>
     </>
@@ -182,7 +184,11 @@ export default function NewsletterPreviewPage() {
                 </p>
               )}
               {d.editorialNote.split('\n\n').map((paragraph, index) => (
-                <p key={index} className={BODY} style={{ fontStyle: 'italic', color: tk.ts, margin: index === 0 ? 0 : '16px 0 0' }}>{paragraph}</p>
+                <p key={index} className={BODY} style={{ fontStyle: 'italic', color: tk.ts, margin: index === 0 ? 0 : '16px 0 0' }}>
+                  {splitEditorialLinks(paragraph).map((segment, partIndex) => segment.href
+                    ? <a key={partIndex} href={segment.href} style={{ color: tk.orange, textDecoration: 'underline' }}>{segment.text}</a>
+                    : segment.text)}
+                </p>
               ))}
             </div>
           )}
@@ -292,6 +298,12 @@ export default function NewsletterPreviewPage() {
           </Sec>
         </Fragment>
       ))}
+
+      {d.closingNote && (
+        <Sec bg={tk.surface}>
+          <p className={BODY} style={{ color: tk.ts, margin: 0 }}>{d.closingNote}</p>
+        </Sec>
+      )}
 
       {/* Footer */}
       <div style={{ background: tk.surface2 }}>
